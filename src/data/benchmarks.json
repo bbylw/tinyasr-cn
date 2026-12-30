@@ -1,0 +1,3323 @@
+[
+  {
+    "language": "English",
+    "size": "31.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.8 / 3.4",
+        "best": false
+      },
+      "mlkit": {
+        "v": "11.6 / 5.6",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "7.4 / 3.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "12.1 / 5.6",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.5 / 6.6",
+        "best": false
+      },
+      "mlkit": {
+        "v": "22.3 / 12.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "11.7 / 5.8",
+        "best": true
+      },
+      "appleDict": {
+        "v": "20.4 / 11.7",
+        "best": false
+      }
+    },
+    "zh": "英语"
+  },
+  {
+    "language": "Russian",
+    "size": "31.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.1 / 1.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "11.6 / 3.4",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "10.8 / 3.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.6 / 2.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "15.3 / 5.4",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "14.2 / 4.5",
+        "best": false
+      }
+    },
+    "zh": "俄语"
+  },
+  {
+    "language": "Ukrainian",
+    "size": "31.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.5 / 1.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "12.9 / 6.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "8.6 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "15.2 / 7.1",
+        "best": false
+      }
+    },
+    "zh": "乌克兰语"
+  },
+  {
+    "language": "Chinese (Simplified)",
+    "size": "35.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.0",
+        "best": false
+      },
+      "mlkit": {
+        "v": "20.2",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "9.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "11.7",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.1",
+        "best": false
+      },
+      "mlkit": {
+        "v": "26.0",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "12.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "17.1",
+        "best": false
+      }
+    },
+    "zh": "简体中文"
+  },
+  {
+    "language": "Chinese (Traditional)",
+    "size": "35.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "繁体中文"
+  },
+  {
+    "language": "Hindi",
+    "size": "30.4 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.4 / 3.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "26.5 / 10.3",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "26.1 / 10.0",
+        "best": false
+      },
+      "appleDict": {
+        "v": "30.9 / 16.9",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "10.8 / 4.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "28.2 / 11.7",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "29.6 / 10.3",
+        "best": false
+      },
+      "appleDict": {
+        "v": "32.7 / 16.3",
+        "best": false
+      }
+    },
+    "zh": "印地语"
+  },
+  {
+    "language": "Urdu",
+    "size": "30.4 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "13.1 / 4.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "92.1 / 37.7",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.3 / 4.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "92.3 / 38.0",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "乌尔都语"
+  },
+  {
+    "language": "Marathi",
+    "size": "30.4 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "18.2 / 5.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "38.1 / 11.3",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "18.1 / 4.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "34.0 / 7.8",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "马拉地语"
+  },
+  {
+    "language": "Spanish",
+    "size": "30.7 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.7 / 2.0",
+        "best": false
+      },
+      "mlkit": {
+        "v": "7.4 / 2.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "4.9 / 1.9",
+        "best": true
+      },
+      "appleDict": {
+        "v": "7.6 / 2.7",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "8.9 / 3.3",
+        "best": false
+      },
+      "mlkit": {
+        "v": "11.2 / 5.4",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "6.4 / 2.1",
+        "best": true
+      },
+      "appleDict": {
+        "v": "11.7 / 5.1",
+        "best": false
+      }
+    },
+    "zh": "西班牙语"
+  },
+  {
+    "language": "Portuguese",
+    "size": "30.7 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.5 / 2.2",
+        "best": false
+      },
+      "mlkit": {
+        "v": "9.4 / 3.7",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "4.8 / 1.9",
+        "best": true
+      },
+      "appleDict": {
+        "v": "8.0 / 3.2",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.1 / 3.5",
+        "best": false
+      },
+      "mlkit": {
+        "v": "11.8 / 5.5",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "5.7 / 2.0",
+        "best": true
+      },
+      "appleDict": {
+        "v": "11.1 / 5.0",
+        "best": false
+      }
+    },
+    "zh": "葡萄牙语"
+  },
+  {
+    "language": "Italian",
+    "size": "30.7 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "4.9 / 1.3",
+        "best": false
+      },
+      "mlkit": {
+        "v": "7.3 / 2.3",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "4.2 / 1.4",
+        "best": true
+      },
+      "appleDict": {
+        "v": "6.1 / 1.8",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.5 / 2.3",
+        "best": false
+      },
+      "mlkit": {
+        "v": "10.7 / 4.1",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "5.4 / 1.6",
+        "best": true
+      },
+      "appleDict": {
+        "v": "9.6 / 3.2",
+        "best": false
+      }
+    },
+    "zh": "意大利语"
+  },
+  {
+    "language": "Arabic",
+    "size": "29.8 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.0 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "19.1 / 6.9",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.2 / 1.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "24.6 / 9.3",
+        "best": false
+      }
+    },
+    "zh": "阿拉伯语"
+  },
+  {
+    "language": "French",
+    "size": "30.8 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.8 / 3.0",
+        "best": false
+      },
+      "mlkit": {
+        "v": "19.2 / 8.7",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "7.1 / 2.5",
+        "best": true
+      },
+      "appleDict": {
+        "v": "16.3 / 6.4",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.6 / 5.0",
+        "best": false
+      },
+      "mlkit": {
+        "v": "24.4 / 12.1",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "10.8 / 4.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "20.4 / 9.6",
+        "best": false
+      }
+    },
+    "zh": "法语"
+  },
+  {
+    "language": "German",
+    "size": "30.8 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.7 / 2.1",
+        "best": false
+      },
+      "mlkit": {
+        "v": "13.6 / 4.5",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "6.8 / 2.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "13.7 / 4.1",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.4 / 2.9",
+        "best": false
+      },
+      "mlkit": {
+        "v": "15.9 / 6.7",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "7.5 / 2.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "16.2 / 6.1",
+        "best": false
+      }
+    },
+    "zh": "德语"
+  },
+  {
+    "language": "Bengali",
+    "size": "34.2 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "14.4 / 4.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "71.4 / 19.8",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.9 / 2.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "69.3 / 19.1",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "孟加拉语"
+  },
+  {
+    "language": "Indonesian",
+    "size": "29.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.9 / 1.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "10.2 / 4.4",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "7.5 / 4.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.3 / 2.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "9.9 / 4.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "8.2 / 4.0",
+        "best": false
+      }
+    },
+    "zh": "印度尼西亚语"
+  },
+  {
+    "language": "Malay",
+    "size": "29.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.5 / 2.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "13.7 / 5.4",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "4.9 / 1.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "5.2 / 1.6",
+        "best": false
+      }
+    },
+    "zh": "马来语"
+  },
+  {
+    "language": "Japanese (Kanji + Kana)",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.7",
+        "best": false
+      },
+      "mlkit": {
+        "v": "11.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "6.2",
+        "best": true
+      },
+      "appleDict": {
+        "v": "9.5",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "15.1",
+        "best": false
+      },
+      "mlkit": {
+        "v": "19.8",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "14.6",
+        "best": true
+      },
+      "appleDict": {
+        "v": "18.4",
+        "best": false
+      }
+    },
+    "zh": "日语（汉字 + 假名）"
+  },
+  {
+    "language": "Japanese (Hiragana)",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "16.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "日语（平假名）"
+  },
+  {
+    "language": "Japanese (Katakana)",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "16.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "日语（片假名）"
+  },
+  {
+    "language": "Telugu",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "21.2 / 5.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "61.1 / 15.3",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "36.3 / 7.7",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "65.9 / 13.7",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "泰卢固语"
+  },
+  {
+    "language": "Tamil",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "25.0 / 8.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "85.9 / 28.6",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "28.6 / 4.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "83.6 / 23.1",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "泰米尔语"
+  },
+  {
+    "language": "Kannada",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "19.0 / 6.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "37.7 / 9.2",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "卡纳达语"
+  },
+  {
+    "language": "Malayalam",
+    "size": "37.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "18.7 / 5.7",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "83.0 / 20.6",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "33.6 / 7.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "89.3 / 20.1",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "马拉雅拉姆语"
+  },
+  {
+    "language": "Turkish",
+    "size": "29.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.5 / 2.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "10.8 / 3.1",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "12.7 / 3.3",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.9 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "11.7 / 3.4",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "14.6 / 4.8",
+        "best": false
+      }
+    },
+    "zh": "土耳其语"
+  },
+  {
+    "language": "Azerbaijani",
+    "size": "29.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.6 / 3.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "10.7 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "阿塞拜疆语"
+  },
+  {
+    "language": "Cantonese",
+    "size": "37.9 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "11.1",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "8.8",
+        "best": true
+      },
+      "appleDict": {
+        "v": "10.1",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "9.5",
+        "best": false
+      },
+      "appleDict": {
+        "v": "9.7",
+        "best": false
+      }
+    },
+    "zh": "粤语"
+  },
+  {
+    "language": "Vietnamese",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.8 / 4.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "9.9 / 6.2",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "10.8 / 6.3",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.2 / 2.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "13.2 / 7.7",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "7.7 / 4.5",
+        "best": false
+      }
+    },
+    "zh": "越南语"
+  },
+  {
+    "language": "Korean",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.5",
+        "best": false
+      },
+      "mlkit": {
+        "v": "8.2",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "5.3",
+        "best": true
+      },
+      "appleDict": {
+        "v": "8.5",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "11.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "6.4",
+        "best": false
+      },
+      "appleDict": {
+        "v": "15.9",
+        "best": false
+      }
+    },
+    "zh": "韩语"
+  },
+  {
+    "language": "Persian",
+    "size": "34.2 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.5 / 1.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "11.7 / 3.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "波斯语"
+  },
+  {
+    "language": "Punjabi",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "16.6 / 6.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "61.6 / 20.1",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "17.0 / 5.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "55.7 / 16.7",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "旁遮普语"
+  },
+  {
+    "language": "Sinhala",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "僧伽罗语"
+  },
+  {
+    "language": "Gujarati",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "17.6 / 5.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "44.7 / 12.7",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "古吉拉特语"
+  },
+  {
+    "language": "Odia",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "19.7 / 4.7",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "50.6 / 14.6",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "24.4 / 4.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "48.5 / 10.9",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "奥里亚语"
+  },
+  {
+    "language": "Assamese",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "19.5 / 5.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "16.5 / 4.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "阿萨姆语"
+  },
+  {
+    "language": "Thai",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.7",
+        "best": false
+      },
+      "mlkit": {
+        "v": "8.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "8.3",
+        "best": true
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "4.7",
+        "best": false
+      },
+      "mlkit": {
+        "v": "4.8",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "3.8",
+        "best": true
+      }
+    },
+    "zh": "泰语"
+  },
+  {
+    "language": "Lao",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "15.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "老挝语"
+  },
+  {
+    "language": "Amharic",
+    "size": "35.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "17.8 / 5.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "26.8 / 10.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "阿姆哈拉语"
+  },
+  {
+    "language": "Burmese",
+    "size": "34.2 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "缅甸语"
+  },
+  {
+    "language": "Polish",
+    "size": "30.3 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.0 / 2.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "11.9 / 4.6",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "12.8 / 6.5",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.0 / 1.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "10.6 / 4.0",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "11.5 / 5.3",
+        "best": false
+      }
+    },
+    "zh": "波兰语"
+  },
+  {
+    "language": "Czech",
+    "size": "30.3 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.5 / 2.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "15.0 / 7.2",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.3 / 1.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "11.6 / 6.0",
+        "best": false
+      }
+    },
+    "zh": "捷克语"
+  },
+  {
+    "language": "Slovak",
+    "size": "30.3 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "5.6 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "11.9 / 5.9",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "斯洛伐克语"
+  },
+  {
+    "language": "Uzbek (Latin)",
+    "size": "32.6 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.1 / 2.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.6 / 1.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "乌兹别克语（拉丁字母）"
+  },
+  {
+    "language": "Uzbek (Mixed)",
+    "size": "32.6 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.7",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "乌兹别克语（混写）"
+  },
+  {
+    "language": "Uzbek (Cyrillic)",
+    "size": "32.6 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "乌兹别克语（西里尔字母）"
+  },
+  {
+    "language": "Romanian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.9 / 3.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "17.8 / 12.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.7 / 2.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "11.5 / 4.4",
+        "best": false
+      }
+    },
+    "zh": "罗马尼亚语"
+  },
+  {
+    "language": "Albanian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "12.8 / 3.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "阿尔巴尼亚语"
+  },
+  {
+    "language": "Dutch",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "11.3 / 3.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "14.6 / 6.2",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "16.9 / 6.6",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.2 / 2.6",
+        "best": false
+      },
+      "mlkit": {
+        "v": "6.9 / 2.9",
+        "best": true
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "8.8 / 3.5",
+        "best": false
+      }
+    },
+    "zh": "荷兰语"
+  },
+  {
+    "language": "Afrikaans",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "18.8 / 8.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "14.5 / 4.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "南非荷兰语"
+  },
+  {
+    "language": "Swedish",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "14.5 / 4.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "18.5 / 6.5",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "17.7 / 6.1",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "12.4 / 5.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "16.9 / 7.9",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "13.8 / 6.0",
+        "best": false
+      }
+    },
+    "zh": "瑞典语"
+  },
+  {
+    "language": "Danish",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "16.8 / 8.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "24.9 / 10.1",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "17.7 / 7.2",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "10.9 / 3.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "20.4 / 9.2",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "13.9 / 5.0",
+        "best": false
+      }
+    },
+    "zh": "丹麦语"
+  },
+  {
+    "language": "Norwegian (Bokmål)",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.5 / 4.2",
+        "best": false
+      },
+      "mlkit": {
+        "v": "8.9 / 2.9",
+        "best": true
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "13.3 / 4.8",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "20.4 / 10.3",
+        "best": false
+      },
+      "mlkit": {
+        "v": "18.2 / 9.9",
+        "best": true
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "26.6 / 15.4",
+        "best": false
+      }
+    },
+    "zh": "挪威语（博克马尔）"
+  },
+  {
+    "language": "Norwegian (Nynorsk)",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "27.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "挪威语（新挪威）"
+  },
+  {
+    "language": "Icelandic",
+    "size": "36.5 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.8 / 4.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.6 / 3.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "冰岛语"
+  },
+  {
+    "language": "Khmer",
+    "size": "28.7 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "高棉语"
+  },
+  {
+    "language": "Kazakh",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "7.9 / 2.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "19.7 / 10.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "哈萨克语"
+  },
+  {
+    "language": "Kyrgyz",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.4 / 4.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "12.6 / 8.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "吉尔吉斯语"
+  },
+  {
+    "language": "Kurdish (Kurmanji)",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "34.8 / 14.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "11.5 / 2.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "库尔德语（库尔曼吉）"
+  },
+  {
+    "language": "Kurdish (Sorani)",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "27.8 / 7.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "26.7 / 7.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "库尔德语（索拉尼）"
+  },
+  {
+    "language": "Greek",
+    "size": "34.2 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.6 / 5.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "14.0 / 8.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.2 / 2.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "13.6 / 6.4",
+        "best": false
+      }
+    },
+    "zh": "希腊语"
+  },
+  {
+    "language": "Hungarian",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "13.6 / 3.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "21.8 / 13.0",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "11.4 / 2.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "15.2 / 7.0",
+        "best": false
+      }
+    },
+    "zh": "匈牙利语"
+  },
+  {
+    "language": "Finnish",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.1 / 2.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.3 / 1.7",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "芬兰语"
+  },
+  {
+    "language": "Estonian",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.7 / 2.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "15.9 / 3.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "爱沙尼亚语"
+  },
+  {
+    "language": "Serbian (Cyrillic)",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.4 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.3 / 2.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "塞尔维亚语（西里尔字母）"
+  },
+  {
+    "language": "Serbian (Latin)",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "塞尔维亚语（拉丁字母）"
+  },
+  {
+    "language": "Bulgarian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "9.2 / 2.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "9.7 / 2.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "保加利亚语"
+  },
+  {
+    "language": "Croatian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.7 / 2.8",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "21.5 / 11.2",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "克罗地亚语"
+  },
+  {
+    "language": "Slovenian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.3 / 3.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.5 / 2.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "斯洛文尼亚语"
+  },
+  {
+    "language": "Bosnian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "8.2 / 2.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "波斯尼亚语"
+  },
+  {
+    "language": "Macedonian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.0 / 2.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.1 / 1.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "马其顿语"
+  },
+  {
+    "language": "Tajik",
+    "size": "35.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "11.8 / 5.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.1 / 3.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "塔吉克语"
+  },
+  {
+    "language": "Hebrew",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "20.3 / 9.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "35.0 / 15.5",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "16.9 / 5.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "35.8 / 20.1",
+        "best": false
+      }
+    },
+    "zh": "希伯来语"
+  },
+  {
+    "language": "Turkmen",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "14.9 / 3.4",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "土库曼语"
+  },
+  {
+    "language": "Armenian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "13.5 / 3.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "13.7 / 3.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "亚美尼亚语"
+  },
+  {
+    "language": "Georgian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "13.2 / 3.3",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "8.6 / 1.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "格鲁吉亚语"
+  },
+  {
+    "language": "Tatar",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.5 / 3.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "鞑靼语"
+  },
+  {
+    "language": "Bashkir",
+    "size": "36.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.3 / 2.2",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "巴什基尔语"
+  },
+  {
+    "language": "Mongolian",
+    "size": "35.0 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "11.9 / 4.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "—",
+        "best": false
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "蒙古语"
+  },
+  {
+    "language": "Belarusian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "10.6 / 4.1",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "5.7 / 1.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "白俄罗斯语"
+  },
+  {
+    "language": "Lithuanian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "12.1 / 5.6",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "7.6 / 1.5",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "立陶宛语"
+  },
+  {
+    "language": "Latvian",
+    "size": "35.1 MiB",
+    "fleurs": {
+      "tinyasr": {
+        "v": "6.8 / 1.9",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "cv17": {
+      "tinyasr": {
+        "v": "6.2 / 2.0",
+        "best": true
+      },
+      "mlkit": {
+        "v": "—",
+        "best": false
+      },
+      "appleSpeech": {
+        "v": "—",
+        "best": false
+      },
+      "appleDict": {
+        "v": "—",
+        "best": false
+      }
+    },
+    "zh": "拉脱维亚语"
+  }
+]
