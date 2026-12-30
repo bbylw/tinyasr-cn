@@ -35,7 +35,7 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          PAGES_BASE: ${{ vars.PAGES_BASE }}
+          PAGES_BASE: ${{ vars.PAGES_BASE || '/' }}
 
       - uses: actions/configure-pages@v6
 

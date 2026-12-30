@@ -30,7 +30,7 @@ function spaFallback(): Plugin {
 }
 
 export default defineConfig({
-  base: process.env.PAGES_BASE ?? "/",
+  base: process.env.PAGES_BASE || "/",
   plugins: [react(), spaFallback()],
   build: {
     target: "es2022",
