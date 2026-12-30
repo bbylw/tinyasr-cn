@@ -10,6 +10,7 @@ import { ChapterRail } from "../components/ChapterRail";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { useDocumentScrollProgress } from "../lib/hooks";
+import { loadDocsPage } from "../lib/lazyPages";
 import { usePageMeta } from "../lib/router";
 
 export function LandingPage() {
@@ -25,10 +26,24 @@ export function LandingPage() {
     return () => document.body.classList.remove("page-landing");
   }, []);
 
+  // Warm the manual chunk once the landing page is idle, so opening it feels instant.
+  useEffect(() => {
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const handle = idleWindow.requestIdleCallback(() => void loadDocsPage(), { timeout: 3200 });
+      return () => idleWindow.cancelIdleCallback?.(handle);
+    }
+    const timer = window.setTimeout(() => void loadDocsPage(), 2400);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <SiteHeader />
-      <main id="main" className="landing">
+      <main id="main" tabIndex={-1} className="landing">
         <Hero />
         <TwoPass />
         <ControlRoom />

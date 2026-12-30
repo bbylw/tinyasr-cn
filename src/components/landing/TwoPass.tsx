@@ -54,6 +54,7 @@ export function TwoPass() {
               onChange={(id) => setMode(id as Mode)}
               label="解码模式"
               idPrefix="twopass"
+              panelId="twopass-panel"
               tone="ivory"
               className="twopass__tabs"
             />
@@ -61,7 +62,7 @@ export function TwoPass() {
 
           <div
             className="twopass__body"
-            id={`twopass-panel-${mode}`}
+            id="twopass-panel"
             role="tabpanel"
             aria-labelledby={`twopass-tab-${mode}`}
           >

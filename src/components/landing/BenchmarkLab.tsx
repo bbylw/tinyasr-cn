@@ -147,6 +147,9 @@ export function BenchmarkLab() {
                 <span className="mono-note">原表单指标</span>
               </div>
               <table className="lab__cn-table">
+                <caption className="sr-only">
+                  {dataset === "fleurs" ? "FLEURS" : "Common Voice 17"} 上中文与粤语的原表单指标
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">语言</th>

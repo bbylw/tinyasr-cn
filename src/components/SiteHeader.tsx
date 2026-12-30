@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { HEADER_NAV, SITE } from "../data/site";
 import { Link, useRoute } from "../lib/router";
+import { loadDocsPage } from "../lib/lazyPages";
 import { useEscape, useScrolled } from "../lib/hooks";
 import { DemoAnchor, Logo } from "./ui/Logo";
 
@@ -19,6 +20,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
+    const toggle = buttonRef.current;
     document.body.classList.add("menu-open");
     const timer = window.setTimeout(() => {
       panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
@@ -26,23 +28,57 @@ export function SiteHeader() {
     const onResize = () => {
       if (window.innerWidth >= 960) setOpen(false);
     };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel || !toggle) return;
+      const focusable = [
+        toggle,
+        ...Array.from(
+          panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+        ).filter((node) => node.offsetParent !== null),
+      ];
+      const current = focusable.indexOf(document.activeElement as HTMLElement);
+      if (event.shiftKey && current <= 0) {
+        event.preventDefault();
+        focusable[focusable.length - 1]?.focus();
+      } else if (!event.shiftKey && current === focusable.length - 1) {
+        event.preventDefault();
+        focusable[0]?.focus();
+      }
+    };
     window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKeyDown);
       document.body.classList.remove("menu-open");
+      if (toggle && toggle.offsetParent !== null) {
+        toggle.focus({ preventScroll: true });
+      }
     };
   }, [open]);
 
-  const close = () => {
-    setOpen(false);
-    window.requestAnimationFrame(() => buttonRef.current?.focus());
+  const dismiss = () => setOpen(false);
+
+  const skipToMain = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const main = document.getElementById("main");
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    main.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
   const isDocs = route.path.startsWith("/docs");
+  const preloadDocs = () => void loadDocsPage();
 
   return (
     <>
+      <a className="skip-link" href="#main" onClick={skipToMain}>
+        跳到主要内容
+      </a>
       <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
         <div className="site-header__inner">
           <Logo />
@@ -65,6 +101,8 @@ export function SiteHeader() {
                   to={item.to}
                   className={`site-nav__link${active ? " is-active" : ""}`}
                   aria-current={active ? "page" : undefined}
+                  onMouseEnter={item.to.startsWith("/docs") ? preloadDocs : undefined}
+                  onFocus={item.to.startsWith("/docs") ? preloadDocs : undefined}
                 >
                   {item.label}
                 </Link>
@@ -105,15 +143,6 @@ export function SiteHeader() {
       >
         <div className="mobile-menu__top">
           <span className="eyebrow">INDEX / 目录</span>
-          <button
-            type="button"
-            className="mobile-menu__close"
-            onClick={close}
-            aria-label="关闭菜单"
-          >
-            <span />
-            <span />
-          </button>
         </div>
         <nav className="mobile-menu__nav" aria-label="移动端导航">
           {HEADER_NAV.map((item, i) =>
@@ -123,7 +152,7 @@ export function SiteHeader() {
                 <span>{item.label}</span>
               </DemoAnchor>
             ) : (
-              <Link key={item.to} to={item.to} className="mobile-menu__link" onClick={close}>
+              <Link key={item.to} to={item.to} className="mobile-menu__link" onClick={dismiss}>
                 <span className="mobile-menu__num">0{i + 1}</span>
                 <span>{item.label}</span>
               </Link>

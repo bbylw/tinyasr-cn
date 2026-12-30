@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { highlightCode } from "../../lib/highlight";
 import { Link } from "../../lib/router";
 import { CopyButton } from "../CopyButton";
 import { Reveal } from "../ui/Reveal";
@@ -88,6 +89,12 @@ const session = x.tinyasr_session_new(model, "zh-Hans", x.tinyasr_clock(), 1, 0,
   },
 };
 
+const HIGHLIGHTED: Record<CodeId, string> = {
+  c: highlightCode(SNIPPETS.c.code, "c"),
+  rust: highlightCode(SNIPPETS.rust.code, "rust"),
+  wasm: highlightCode(SNIPPETS.wasm.code, "js"),
+};
+
 const STEPS = [
   {
     index: "01",
@@ -160,13 +167,14 @@ export function Integrate() {
                   onChange={(id) => setCodeId(id as CodeId)}
                   label="接入语言"
                   idPrefix="code"
+                  panelId="code-panel"
                   tone="ivory"
                   className="codecard__tabs"
                 />
               </div>
               <div
                 className="codecard__bar"
-                id={`code-panel-${codeId}`}
+                id="code-panel"
                 role="tabpanel"
                 aria-labelledby={`code-tab-${codeId}`}
               >
@@ -174,10 +182,15 @@ export function Integrate() {
                   {snippet.file}
                   <em>{snippet.lang}</em>
                 </span>
-                <CopyButton value={snippet.code} label="复制代码" copiedLabel="已复制" />
+                <CopyButton
+                  key={codeId}
+                  value={snippet.code}
+                  label="复制代码"
+                  copiedLabel="已复制"
+                />
               </div>
               <pre className="codecard__pre">
-                <code>{snippet.code}</code>
+                <code dangerouslySetInnerHTML={{ __html: HIGHLIGHTED[codeId] }} />
               </pre>
               <div className="codecard__foot">
                 <p>{snippet.note}</p>

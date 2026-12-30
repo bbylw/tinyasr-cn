@@ -219,6 +219,14 @@
   user-select: none;
 }
 
+.recorder.is-playing .recorder__tab {
+  color: var(--signal);
+}
+
+.recorder.is-playing .recorder__wave-wrap {
+  box-shadow: inset 0 0 0 1px rgba(234, 90, 42, 0.16);
+}
+
 .recorder__head {
   display: flex;
   align-items: center;
@@ -918,6 +926,7 @@
   line-height: 1.68;
   letter-spacing: -0.01em;
   min-height: 4.6em;
+  animation: fade-slide 0.5s var(--ease) 0.04s both;
 }
 
 .twopass__text--polished {
@@ -1137,6 +1146,11 @@
   border-right: 1px solid var(--line-ivory);
 }
 
+.control__tabs {
+  display: flex;
+  flex-direction: column;
+}
+
 .control__channel {
   position: relative;
   display: flex;
@@ -1253,6 +1267,7 @@
   font-size: 0.73rem;
   line-height: 1.75;
   color: var(--ivory-mute);
+  text-wrap: balance;
 }
 
 .control__panel {
@@ -1353,6 +1368,23 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   line-height: 1.6;
+  animation: fade-slide 0.45s var(--ease) both;
+}
+
+.console__trace-row:nth-child(2) {
+  animation-delay: 0.03s;
+}
+.console__trace-row:nth-child(3) {
+  animation-delay: 0.07s;
+}
+.console__trace-row:nth-child(4) {
+  animation-delay: 0.11s;
+}
+.console__trace-row:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.console__trace-row:nth-child(6) {
+  animation-delay: 0.19s;
 }
 
 .console__trace-row:last-child {
@@ -1496,8 +1528,34 @@
 
 .console__lid-bar {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--signal-bright);
+  transform: scaleX(var(--lid-p, 0));
+  transform-origin: left center;
+  animation: lid-fill 0.9s var(--ease) both;
+}
+
+.console__lid-row:nth-of-type(2) .console__lid-bar {
+  animation-delay: 0.03s;
+}
+.console__lid-row:nth-of-type(3) .console__lid-bar {
+  animation-delay: 0.06s;
+}
+.console__lid-row:nth-of-type(4) .console__lid-bar {
+  animation-delay: 0.09s;
+}
+.console__lid-row:nth-of-type(5) .console__lid-bar {
+  animation-delay: 0.12s;
+}
+
+@keyframes lid-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(var(--lid-p, 0));
+  }
 }
 
 .console__lid-row:nth-of-type(3) .console__lid-bar,
@@ -1560,6 +1618,7 @@
   padding: 0.95rem 1rem;
   border: 1px solid var(--line-ivory);
   border-radius: 2px;
+  animation: panel-in 0.32s var(--ease-soft) both;
 }
 
 .console__context-fields > div {
@@ -1729,6 +1788,7 @@
 
 .atlas__search input::placeholder {
   color: var(--ink-faint);
+  text-overflow: ellipsis;
 }
 
 .atlas__search input::-webkit-search-cancel-button {
@@ -1867,6 +1927,7 @@
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .atlas__row-file {
@@ -2000,6 +2061,7 @@
   font-size: 0.7rem;
   line-height: 1.65;
   color: var(--ink-mute);
+  text-wrap: pretty;
 }
 
 .atlas__empty {
@@ -2010,6 +2072,26 @@
 
 .atlas__empty p {
   margin-bottom: 0.9rem;
+}
+
+.atlas__ledger-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.atlas__more {
+  min-height: 38px;
+  font-size: 0.78rem;
+}
+
+.atlas__foot-note {
+  flex: 1 1 18rem;
+  font-size: 0.7rem;
+  line-height: 1.65;
+  color: var(--ink-mute);
 }
 
 /* ------------------------------------------------------------
@@ -2591,6 +2673,22 @@
   line-height: 1.78;
   color: var(--ivory-soft);
   white-space: pre;
+  --sh-space: inherit;
+  --sh-identifier: #f2eadb;
+  --sh-class: #e8c38d;
+  --sh-property: #d6b283;
+  --sh-sign: #a39782;
+  --sh-string: #c7cf9a;
+  --sh-keyword: #f07a4f;
+  --sh-comment: #8f8370;
+  --sh-number: #e7b07d;
+  --sh-tag: #f07a4f;
+  --sh-attr: #e8c38d;
+  --sh-operator: #b8aa91;
+  --sh-punctuation: #a39782;
+  --sh-constant: #e7b07d;
+  --sh-function: #f2eadb;
+  --sh-selector: #e8c38d;
 }
 
 .codecard__foot {
@@ -2697,10 +2795,11 @@
 }
 
 .closing__note {
-  max-width: 17rem;
+  max-width: 18rem;
   font-size: 0.7rem;
   line-height: 1.6;
   color: rgba(242, 234, 219, 0.78);
+  text-wrap: balance;
 }
 
 .closing__art {
@@ -2816,6 +2915,11 @@
     padding: 0 0 1rem;
     border-right: 0;
     border-bottom: 1px solid var(--line-ivory);
+  }
+  .control__tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
   }
   .control__channel {
     width: 50%;
@@ -3243,7 +3347,9 @@
     width: 100%;
   }
   .closing__art {
-    min-height: 190px;
+    min-height: 200px;
+    flex-direction: column;
+    gap: 0.85rem;
   }
   .closing__bars {
     height: 96px;
@@ -3265,7 +3371,10 @@
     position: relative;
     right: auto;
     bottom: auto;
-    margin-top: 1rem;
+    margin-top: 0;
+  }
+  .closing__note {
+    max-width: none;
   }
 }
 

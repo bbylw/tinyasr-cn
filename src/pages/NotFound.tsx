@@ -2,7 +2,7 @@ import { Link } from "../lib/router";
 
 export function NotFound() {
   return (
-    <main id="main" className="not-found">
+    <main id="main" tabIndex={-1} className="not-found">
       <div className="container not-found__inner">
         <span className="eyebrow">404 / Signal lost</span>
         <p className="not-found__code" aria-hidden="true">

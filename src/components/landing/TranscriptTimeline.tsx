@@ -146,9 +146,9 @@ export function TranscriptTimeline() {
   );
 
   return (
-    <div className="recorder" aria-label="转写时间轴示例">
+    <div className={`recorder${playing ? " is-playing" : ""}`} aria-label="转写时间轴示例">
       <span className="recorder__tab" aria-hidden="true">
-        listening · 示例
+        {playing ? "listening · 正在播放" : "listening · 示例"}
       </span>
 
       <div className="recorder__head">
@@ -216,6 +216,7 @@ export function TranscriptTimeline() {
                 stop();
                 setTime(word.start);
               }}
+              aria-label={`${word.text}，${formatTime(word.start)} 至 ${formatTime(word.end)}`}
               title={`${formatTime(word.start)} – ${formatTime(word.end)}`}
             >
               {word.text}

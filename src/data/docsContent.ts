@@ -1,5 +1,5 @@
-import { highlight } from "sugar-high";
 import { marked } from "marked";
+import { highlightCode } from "../lib/highlight";
 import { withBase } from "../lib/router";
 
 const modules = import.meta.glob("../content/docs/*.md", {
@@ -37,18 +37,6 @@ const LANG_ALIASES: Record<
   ini: "text",
   cmake: "text",
 };
-
-function escapeHtml(value: string) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-export function highlightCode(code: string, lang: string) {
-  try {
-    return highlight(code, { lang: lang as never });
-  } catch {
-    return escapeHtml(code);
-  }
-}
 
 export function renderMarkdown(markdown: string): { html: string; toc: TocItem[] } {
   const rawHtml = marked.parse(markdown, { async: false, gfm: true }) as string;

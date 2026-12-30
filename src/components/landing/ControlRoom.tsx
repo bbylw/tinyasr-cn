@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useMediaQuery } from "../../lib/hooks";
 import { Reveal } from "../ui/Reveal";
 import { SectionHead } from "../ui/SectionHead";
@@ -129,7 +129,7 @@ function LidPanel() {
             <span className="console__lid-track">
               <span
                 className="console__lid-bar"
-                style={{ width: `${Math.max(bar.p * 100, 2)}%` }}
+                style={{ "--lid-p": Math.max(bar.p, 0.02) } as CSSProperties}
               />
             </span>
             <span className="console__lid-p">{bar.p.toFixed(2)}</span>
@@ -163,7 +163,7 @@ function ContextPanel() {
           </button>
         ))}
       </div>
-      <div className="console__context">
+      <div className="console__context" key={preset.id}>
         <dl className="console__context-fields">
           <div>
             <dt>title</dt>
@@ -255,39 +255,41 @@ export function ControlRoom() {
         </Reveal>
 
         <Reveal className="control__grid" delay={80}>
-          <div
-            className="control__channels"
-            role="tablist"
-            aria-label="能力通道"
-            aria-orientation={isDesktop ? "vertical" : "horizontal"}
-          >
-            {CHANNELS.map((channel, index) => {
-              const selected = channel.id === active;
-              return (
-                <button
-                  key={channel.id}
-                  ref={(node) => {
-                    tabRefs.current[index] = node;
-                  }}
-                  id={`channel-tab-${channel.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`channel-panel-${channel.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  className={`control__channel${selected ? " is-active" : ""}`}
-                  onClick={() => setActive(channel.id)}
-                  onKeyDown={(event) => onTabKeyDown(event, index)}
-                >
-                  <span className="control__channel-index">{channel.index}</span>
-                  <span className="control__channel-copy">
-                    <span className="control__channel-label">{channel.label}</span>
-                    <span className="control__channel-latin">{channel.latin}</span>
-                  </span>
-                  <span className="control__channel-arrow" aria-hidden="true" />
-                </button>
-              );
-            })}
+          <div className="control__channels">
+            <div
+              className="control__tabs"
+              role="tablist"
+              aria-label="能力通道"
+              aria-orientation={isDesktop ? "vertical" : "horizontal"}
+            >
+              {CHANNELS.map((channel, index) => {
+                const selected = channel.id === active;
+                return (
+                  <button
+                    key={channel.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    id={`channel-tab-${channel.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls="control-panel"
+                    tabIndex={selected ? 0 : -1}
+                    className={`control__channel${selected ? " is-active" : ""}`}
+                    onClick={() => setActive(channel.id)}
+                    onKeyDown={(event) => onTabKeyDown(event, index)}
+                  >
+                    <span className="control__channel-index">{channel.index}</span>
+                    <span className="control__channel-copy">
+                      <span className="control__channel-label">{channel.label}</span>
+                      <span className="control__channel-latin">{channel.latin}</span>
+                    </span>
+                    <span className="control__channel-arrow" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
             <p className="control__channels-note">
               所有数值与调用均来自 tinyasr 的 C 接口与官方说明。
             </p>
@@ -295,7 +297,7 @@ export function ControlRoom() {
 
           <div
             className="control__panel"
-            id={`channel-panel-${active}`}
+            id="control-panel"
             role="tabpanel"
             aria-labelledby={`channel-tab-${active}`}
           >

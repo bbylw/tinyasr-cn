@@ -9,6 +9,8 @@ const SORTED_MODELS = [...MODELS].sort((a, b) => {
   return 0;
 });
 
+const COLLAPSED_COUNT = 8;
+
 function matchesModel(model: ModelInfo, query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
@@ -40,6 +42,7 @@ export function ModelAtlas() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<(typeof REGIONS)[number]>("全部");
   const [openFile, setOpenFile] = useState<string | null>("zh.tzf");
+  const [expanded, setExpanded] = useState(false);
 
   const filtered = useMemo(() => {
     return SORTED_MODELS.filter((model) => {
@@ -49,10 +52,13 @@ export function ModelAtlas() {
   }, [query, region]);
 
   const searching = query.trim().length > 0;
+  const visible = searching || expanded ? filtered : filtered.slice(0, COLLAPSED_COUNT);
+  const canExpand = !searching && filtered.length > COLLAPSED_COUNT;
 
   const reset = () => {
     setQuery("");
     setRegion("全部");
+    setExpanded(false);
   };
 
   return (
@@ -101,7 +107,7 @@ export function ModelAtlas() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="搜索语言、代码或名称，例如「粤语」「ja」「khmer」"
+              placeholder="搜索语言、代码或名称，例如 粤语 / ja / khmer"
               autoComplete="off"
               spellCheck={false}
             />
@@ -137,7 +143,7 @@ export function ModelAtlas() {
           </div>
         </Reveal>
 
-        <Reveal className="atlas__ledger" delay={140}>
+        <Reveal className="atlas__ledger" delay={140} threshold={0.02}>
           <div className="atlas__ledger-head" aria-hidden="true">
             <span>№</span>
             <span>模型包 / 中文名称</span>
@@ -147,7 +153,7 @@ export function ModelAtlas() {
           </div>
 
           <p className="atlas__count" role="status" aria-live="polite">
-            显示 {filtered.length} / {MODELS.length} 个模型包
+            显示 {visible.length} / {filtered.length} 个模型包
             {searching ? ` · 匹配「${query.trim()}」` : ""}
           </p>
 
@@ -159,60 +165,88 @@ export function ModelAtlas() {
               </button>
             </div>
           ) : (
-            <ul className="atlas__list">
-              {filtered.map((model, index) => {
-                const isOpen = searching || openFile === model.file;
-                const panelId = `model-panel-${model.file.replace(/[^a-z0-9]/gi, "-")}`;
-                return (
-                  <li key={model.file} className={`atlas__row${isOpen ? " is-open" : ""}`}>
-                    <button
-                      type="button"
-                      className="atlas__row-button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => {
-                        if (!searching) setOpenFile(isOpen ? null : model.file);
-                      }}
-                    >
-                      <span className="atlas__row-index">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="atlas__row-main">
-                        <span className="atlas__row-name">{model.zhName}</span>
-                        <span className="atlas__row-file">
-                          {model.file}
-                          {model.file === "zh.tzf" ? <em>中文优先</em> : null}
+            <>
+              <ul className="atlas__list">
+                {visible.map((model, index) => {
+                  const isOpen = searching || openFile === model.file;
+                  const panelId = `model-panel-${model.file.replace(/[^a-z0-9]/gi, "-")}`;
+                  return (
+                    <li key={model.file} className={`atlas__row${isOpen ? " is-open" : ""}`}>
+                      <button
+                        type="button"
+                        className="atlas__row-button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => {
+                          if (!searching) setOpenFile(isOpen ? null : model.file);
+                        }}
+                      >
+                        <span className="atlas__row-index">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
-                      </span>
-                      <span className="atlas__row-region">{model.region}</span>
-                      <span className="atlas__row-size">
-                        {model.mb.toFixed(1)} <small>MB</small>
-                      </span>
-                      <span className="atlas__row-toggle" aria-hidden="true">
-                        <i />
-                        <i />
-                      </span>
-                    </button>
-                    <div className="atlas__row-detail" id={panelId} hidden={!isOpen}>
-                      <div className="atlas__row-detail-inner">
-                        <div className="atlas__langs">
-                          {model.langs.map((code, i) => (
-                            <span key={`${code}-${i}`} className="atlas__lang">
-                              <span>{langLabel(code)}</span>
-                              <code>{code}</code>
-                            </span>
-                          ))}
+                        <span className="atlas__row-main">
+                          <span className="atlas__row-name">{model.zhName}</span>
+                          <span className="atlas__row-file">
+                            {model.file}
+                            {model.file === "zh.tzf" ? <em>中文优先</em> : null}
+                          </span>
+                        </span>
+                        <span className="atlas__row-region">{model.region}</span>
+                        <span className="atlas__row-size">
+                          {model.mb.toFixed(1)} <small>MB</small>
+                        </span>
+                        <span className="atlas__row-toggle" aria-hidden="true">
+                          <i />
+                          <i />
+                        </span>
+                      </button>
+                      <div className="atlas__row-detail" id={panelId} hidden={!isOpen}>
+                        <div className="atlas__row-detail-inner">
+                          <div className="atlas__langs">
+                            {model.langs.map((code, i) => (
+                              <span key={`${code}-${i}`} className="atlas__lang">
+                                <span>{langLabel(code)}</span>
+                                <code>{code}</code>
+                              </span>
+                            ))}
+                          </div>
+                          <p className="atlas__row-meta">
+                            覆盖 {model.langs.length} 个语言 / 文字代码 · INT4 量化 ·
+                            {model.file === "zh.tzf"
+                              ? " 同一段音频可输出简体与繁体"
+                              : ` 原始标注：${model.name}`}
+                          </p>
                         </div>
-                        <p className="atlas__row-meta">
-                          覆盖 {model.langs.length} 个语言 / 文字代码 · INT4 量化 ·
-                          {model.file === "zh.tzf"
-                            ? " 同一段音频可输出简体与繁体"
-                            : ` 原始标注：${model.name}`}
-                        </p>
                       </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="atlas__ledger-foot">
+                {canExpand ? (
+                  <button
+                    type="button"
+                    className="button button--ghost button--small atlas__more"
+                    onClick={() => setExpanded((value) => !value)}
+                    aria-expanded={expanded}
+                  >
+                    {expanded ? "收起列表" : `展开全部 ${filtered.length} 个模型包`}
+                  </button>
+                ) : (
+                  <span className="mono-note">
+                    {searching
+                      ? `匹配 ${filtered.length} 个模型包`
+                      : `已显示全部 ${filtered.length} 个模型包`}
+                  </span>
+                )}
+                {expanded || searching ? null : (
+                  <p className="atlas__foot-note">
+                    其余 {filtered.length - visible.length}{" "}
+                    个模型包可按区域筛选，或通过上述搜索直接定位。
+                  </p>
+                )}
+              </div>
+            </>
           )}
         </Reveal>
       </div>

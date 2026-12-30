@@ -179,6 +179,35 @@ button {
   outline-offset: 3px;
 }
 
+#main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-shadow: 0 12px 30px -16px rgba(21, 18, 13, 0.6);
+  transform: translateY(calc(-100% - 1rem));
+  transition: transform 0.24s var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--signal-bright);
+}
+
 .container {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
@@ -613,30 +642,6 @@ button {
   color: var(--ivory-mute);
 }
 
-.mobile-menu__close {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line-ivory-strong);
-  border-radius: 2px;
-}
-
-.mobile-menu__close span {
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  top: 20px;
-  height: 1.5px;
-  background: var(--ivory);
-}
-
-.mobile-menu__close span:first-child {
-  transform: rotate(45deg);
-}
-.mobile-menu__close span:last-child {
-  transform: rotate(-45deg);
-}
-
 .mobile-menu__nav {
   display: flex;
   flex-direction: column;
@@ -1005,8 +1010,22 @@ button {
     font-size: 1.55rem;
   }
   .site-footer__grid {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem 1.5rem;
+  }
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer__col:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem 1.4rem;
+  }
+  .site-footer__col:last-child .site-footer__label {
+    flex-basis: 100%;
+    margin-bottom: 0;
   }
   .site-footer__statement {
     font-size: 2rem;

@@ -8,6 +8,7 @@ type TabListProps = {
   onChange: (id: string) => void;
   label: string;
   idPrefix: string;
+  panelId?: string;
   tone?: "ink" | "ivory";
   className?: string;
 };
@@ -18,9 +19,11 @@ export function TabList({
   onChange,
   label,
   idPrefix,
+  panelId,
   tone = "ink",
   className,
 }: TabListProps) {
+  const controls = panelId ?? `${idPrefix}-panel`;
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -54,7 +57,7 @@ export function TabList({
             type="button"
             role="tab"
             aria-selected={selected}
-            aria-controls={`${idPrefix}-panel-${tab.id}`}
+            aria-controls={controls}
             tabIndex={selected ? 0 : -1}
             className={`tab-list__tab${selected ? " is-active" : ""}`}
             onClick={() => onChange(tab.id)}

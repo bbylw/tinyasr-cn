@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { DOC_SECTIONS, DOCS, getDoc, getDocNeighbours, type DocEntry } from "../data/docs";
 import { getRawMarkdown, renderMarkdown, type TocItem } from "../data/docsContent";
+import { writeClipboard } from "../lib/clipboard";
 import { useDocumentScrollProgress, useEscape } from "../lib/hooks";
 import { Link, navigate, usePageMeta, useRoute, withBase } from "../lib/router";
 import { SiteFooter } from "../components/SiteFooter";
@@ -100,6 +101,9 @@ export function DocsPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
   const articleRef = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const drawerToggleRef = useRef<HTMLButtonElement | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
 
   useDocumentScrollProgress();
   useEscape(drawerOpen, () => setDrawerOpen(false));
@@ -116,7 +120,32 @@ export function DocsPage() {
   useEffect(() => {
     if (!drawerOpen) return;
     document.body.classList.add("menu-open");
-    return () => document.body.classList.remove("menu-open");
+    const drawer = drawerRef.current;
+    const timer = window.setTimeout(() => {
+      drawer?.querySelector<HTMLButtonElement>(".docs-drawer__close")?.focus();
+    }, 50);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !drawer) return;
+      const focusable = Array.from(
+        drawer.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ).filter((node) => node.offsetParent !== null);
+      if (!focusable.length) return;
+      const current = focusable.indexOf(document.activeElement as HTMLElement);
+      if (event.shiftKey && current <= 0) {
+        event.preventDefault();
+        focusable[focusable.length - 1]?.focus();
+      } else if (!event.shiftKey && current === focusable.length - 1) {
+        event.preventDefault();
+        focusable[0]?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.classList.remove("menu-open");
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
+      drawerToggleRef.current?.focus({ preventScroll: true });
+    };
   }, [drawerOpen]);
 
   // Scrollspy for right-hand table of contents
@@ -158,7 +187,7 @@ export function DocsPage() {
           code = encoded;
         }
         try {
-          await navigator.clipboard.writeText(code);
+          await writeClipboard(code);
           copyButton.textContent = "已复制";
         } catch {
           copyButton.textContent = "复制失败";
@@ -232,9 +261,10 @@ export function DocsPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="docs-page">
+      <main id="main" tabIndex={-1} className="docs-page">
         <div className="container docs-mobile-bar">
           <button
+            ref={drawerToggleRef}
             type="button"
             className="docs-mobile-bar__toggle"
             aria-expanded={drawerOpen}
@@ -253,7 +283,11 @@ export function DocsPage() {
 
         <div
           id="docs-drawer"
+          ref={drawerRef}
           className={`docs-drawer${drawerOpen ? " is-open" : ""}`}
+          role="dialog"
+          aria-modal={drawerOpen ? "true" : undefined}
+          aria-label="手册目录"
           aria-hidden={!drawerOpen}
           inert={!drawerOpen ? true : undefined}
         >
@@ -290,7 +324,7 @@ export function DocsPage() {
                 <br />共 {DOCS.length} 章。
               </p>
             </div>
-            <label className="docs-search">
+            <div className="docs-search">
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
                 <circle
                   cx="8.6"
@@ -308,8 +342,12 @@ export function DocsPage() {
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="sr-only">筛选手册章节</span>
+              <label className="sr-only" htmlFor="docs-search-input">
+                筛选手册章节
+              </label>
               <input
+                ref={searchRef}
+                id="docs-search-input"
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -317,7 +355,20 @@ export function DocsPage() {
                 autoComplete="off"
                 spellCheck={false}
               />
-            </label>
+              {search ? (
+                <button
+                  type="button"
+                  className="docs-search__clear"
+                  onClick={() => {
+                    setSearch("");
+                    searchRef.current?.focus();
+                  }}
+                  aria-label="清除章节筛选"
+                >
+                  清除
+                </button>
+              ) : null}
+            </div>
             {filtered.length > 0 ? (
               <DocNavList docs={filtered} activeSlug={doc.slug} />
             ) : (

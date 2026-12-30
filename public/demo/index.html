@@ -1,9 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tinyasr 实时演示 — 设备端语音识别</title>
+<meta name="description" content="在浏览器里直接体验 tinyasr：WebAssembly 本地完成流式语音识别，音频不上传，支持 37 个语言模型包。">
+<meta name="theme-color" content="#efe7d7">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 :root {
   --paper: #efe7d7; --paper-light: #f7f2e7; --paper-deep: #e3d6bf; --ink: #15120d; --ink-soft: #3a3428;
@@ -30,6 +33,9 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible, select:focus-visible, label.file:focus-within, .w.click:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .shell { max-width: 1240px; margin: 0 auto; padding: 0 32px 56px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 50; padding: 10px 14px; border-radius: 4px; background: var(--ink); color: var(--ivory); font-size: 13px; text-decoration: none; transform: translateY(-160%); transition: transform .2s; }
+.skip:focus-visible { transform: none; }
+#deck:focus { outline: none; }
 
 /* top bar */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0 22px; border-bottom: 1px solid var(--line-strong); }
@@ -92,7 +98,7 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
 .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: rgba(227, 214, 191, 0.35); }
 .sheet-title { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
 .sheet-hint { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-#player { width: 100%; margin: 12px 18px 4px; width: calc(100% - 36px); display: none; max-height: 360px; border-radius: 8px; background: #000; }
+#player { margin: 12px 18px 4px; display: none; max-height: 360px; border-radius: 8px; background: #000; width: calc(100% - 36px); }
 #out { unicode-bidi: plaintext; text-align: start; padding: 20px 24px 26px; min-height: 240px; max-height: 60vh; overflow-y: auto; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 27px); line-height: 1.75; white-space: pre-wrap; letter-spacing: 0.005em; }
 .tail { color: var(--muted); }
 .w.click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background .15s, color .15s; }
@@ -118,7 +124,6 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
   .brand-word { font-size: 26px; }
   .brand-tag { display: none; }
   .topnav { gap: 14px; font-size: 12px; }
-  .topnav a:nth-child(2) { display: none; }
   h1 { font-size: clamp(28px, 8.8vw, 42px); }
   .sub { font-size: 14px; margin-top: 16px; }
   .stats { width: 100%; }
@@ -135,12 +140,17 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
   #out { padding: 16px 14px 20px; min-height: 200px; font-size: 20px; }
   #player { margin: 10px 10px 2px; width: calc(100% - 20px); }
 }
+@media (max-width: 360px) {
+  .topbar { flex-wrap: wrap; row-gap: 4px; }
+  .topnav { gap: 12px; font-size: 11px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#deck">跳到转写控制台</a>
 <main class="shell">
   <header class="topbar">
     <a class="brand" href="/" aria-label="返回 tinyasr 首页">
@@ -150,7 +160,7 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
     </a>
     <nav class="topnav" aria-label="站点导航">
       <a href="/">返回首页</a>
-      <a href="/docs/overview">阅读手册</a>
+      <a href="/docs/overview/">阅读手册</a>
       <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
   </header>
@@ -168,7 +178,7 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
     </div>
   </section>
 
-  <section class="deck" aria-label="录音与转写控制台">
+  <section class="deck" id="deck" tabindex="-1" aria-label="录音与转写控制台">
     <div class="deck-head"><span>Recorder desk</span><span class="deck-id">TINYASR · WEBASSEMBLY · ON-DEVICE</span></div>
     <div class="bar">
       <button id="mic" class="primary" disabled><span class="dot" aria-hidden="true"></span>录制</button>

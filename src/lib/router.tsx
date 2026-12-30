@@ -112,30 +112,43 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
   );
 }
 
-export function scrollToHash(hash: string, behavior: ScrollBehavior = "instant") {
+export function scrollToHash(
+  hash: string,
+  behavior: ScrollBehavior = "instant",
+  cancelled?: () => boolean,
+) {
   if (!hash) {
-    window.scrollTo({ top: 0, left: 0, behavior });
+    if (!cancelled?.()) window.scrollTo({ top: 0, left: 0, behavior });
     return;
   }
   const id = hash.replace(/^#/, "");
   let attempts = 0;
+  let timer = 0;
   const tryScroll = () => {
+    if (cancelled?.()) return;
     const node = document.getElementById(id);
     if (node) {
       node.scrollIntoView({ behavior, block: "start" });
       return;
     }
     attempts += 1;
-    if (attempts < 8) window.requestAnimationFrame(tryScroll);
+    // Lazy routes and freshly mounted pages can take a few frames to render the target.
+    if (attempts < 180) timer = window.setTimeout(tryScroll, 16);
   };
-  window.requestAnimationFrame(tryScroll);
+  tryScroll();
+  return () => window.clearTimeout(timer);
 }
 
 export function useScrollManager(route: Route) {
   useEffect(() => {
     if (route.hash) {
-      scrollToHash(route.hash);
-      return;
+      let cancelled = false;
+      let cancelScroll: (() => void) | undefined;
+      cancelScroll = scrollToHash(route.hash, "instant", () => cancelled);
+      return () => {
+        cancelled = true;
+        cancelScroll?.();
+      };
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [route.path, route.hash]);
@@ -147,14 +160,17 @@ function setMeta(selector: string, attr: "content" | "href", value: string) {
 }
 
 export function usePageMeta(title: string, description: string, path: string) {
+  const cleanPath =
+    path === "/" ? "/" : path.startsWith("/docs/") ? `${path.replace(/\/+$/, "")}/` : path;
+  const url = `${SITE_URL}${cleanPath}`;
   useEffect(() => {
     document.title = title;
     setMeta('meta[name="description"]', "content", description);
-    setMeta('link[rel="canonical"]', "href", `${SITE_URL}${path === "/" ? "/" : path}`);
+    setMeta('link[rel="canonical"]', "href", url);
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[property="og:url"]', "content", `${SITE_URL}${path === "/" ? "/" : path}`);
+    setMeta('meta[property="og:url"]', "content", url);
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
-  }, [title, description, path]);
+  }, [title, description, url]);
 }
