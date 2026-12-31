@@ -32,28 +32,58 @@ export function ClosingCta() {
                   进入浏览器演示
                 </DemoAnchor>
                 <span className="closing__note">
-                  首次使用需下载约 36 MB 中文模型 · 支持麦克风与文件
+                  首次使用需下载约 36 MB 中文模型 ·{" "}
+                  <span className="closing__note-keep">支持麦克风与文件</span>
                 </span>
               </div>
             </div>
 
-            <div className="closing__art" aria-hidden="true">
-              <div className="closing__ring closing__ring--1" />
-              <div className="closing__ring closing__ring--2" />
-              <div className="closing__ring closing__ring--3" />
-              <div className="closing__bars">
-                {BARS.map((height, index) => (
-                  <i
-                    key={index}
-                    style={{
-                      height: `${height}%`,
-                      animationDelay: `${(index % 8) * 0.11}s`,
-                      animationDuration: `${1.8 + (index % 5) * 0.22}s`,
-                    }}
-                  />
-                ))}
+            <div className="closing__art">
+              <div className="closing__rings" aria-hidden="true">
+                <div className="closing__ring closing__ring--1" />
+                <div className="closing__ring closing__ring--2" />
+                <div className="closing__ring closing__ring--3" />
               </div>
-              <span className="closing__art-tag">WASM · SIMD128 · 0 GPU</span>
+
+              <div className="closing__console">
+                <div className="closing__console-head">
+                  <span>BROWSER UNIT · WASM</span>
+                  <span className="closing__console-state">
+                    <i aria-hidden="true" />
+                    本机就绪
+                  </span>
+                </div>
+
+                <div className="closing__eq" aria-hidden="true">
+                  {BARS.map((height, index) => (
+                    <i
+                      key={index}
+                      style={{
+                        height: `${height}%`,
+                        animationDelay: `${(index % 8) * 0.11}s`,
+                        animationDuration: `${1.8 + (index % 5) * 0.22}s`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <ul className="closing__spec-list">
+                  <li>
+                    <span>输入</span>
+                    <strong>麦克风流式 · 音视频文件</strong>
+                  </li>
+                  <li>
+                    <span>内核</span>
+                    <strong>SIMD128 / Relaxed SIMD</strong>
+                  </li>
+                  <li>
+                    <span>隐私</span>
+                    <strong>音频与文字不离开本机</strong>
+                  </li>
+                </ul>
+
+                <p className="closing__console-foot">37 MODEL PACKS · 75 LANGUAGES · 0 GPU</p>
+              </div>
             </div>
           </div>
         </Reveal>

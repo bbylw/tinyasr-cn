@@ -3,6 +3,25 @@ import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite-plus";
 
+/** In dev, serve the standalone public/demo/index.html for /demo and /demo/ like GitHub Pages does. */
+function demoDevRoute(): Plugin {
+  return {
+    name: "tinyasr-demo-dev-route",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url ?? "";
+        const queryIndex = url.indexOf("?");
+        const pathname = queryIndex === -1 ? url : url.slice(0, queryIndex);
+        if (pathname === "/demo" || pathname === "/demo/" || pathname === "/demo/index.html") {
+          req.url = "/demo/index.html" + (queryIndex === -1 ? "" : url.slice(queryIndex));
+        }
+        next();
+      });
+    },
+  };
+}
+
 /** GitHub Pages serves 404.html for unknown paths; copy the SPA shell to every docs deep link. */
 function spaFallback(): Plugin {
   let outDir = "dist";
@@ -31,7 +50,7 @@ function spaFallback(): Plugin {
 
 export default defineConfig({
   base: process.env.PAGES_BASE || "/",
-  plugins: [react(), spaFallback()],
+  plugins: [react(), demoDevRoute(), spaFallback()],
   build: {
     target: "es2022",
     cssMinify: "lightningcss",

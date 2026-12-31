@@ -13,7 +13,7 @@ const CHANNELS: Array<{ id: ChannelId; index: string; label: string; latin: stri
 ];
 
 const STREAM_EVENTS = [
-  { t: "0.00", type: "session.new", body: "lang=zh-Hans · beam=4 · clock=48 kHz" },
+  { t: "0.00", type: "session.new", body: "lang=zh-Hans · beam=4 · sr=16000" },
   { t: "0.42", type: "partial.open", body: "「把三十兆的」" },
   { t: "1.68", type: "commit", body: "5 words · 0.20–1.68s" },
   { t: "1.72", type: "partial.open", body: "「放进任何一台」" },

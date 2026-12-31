@@ -8,15 +8,24 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { NotFound } from "./NotFound";
 
+const SEARCH_INDEX = new Map(
+  DOCS.map((doc) => [
+    doc.slug,
+    {
+      meta: [doc.title, doc.nav, doc.description, doc.eyebrow, doc.slug].join(" ").toLowerCase(),
+      body: (getRawMarkdown(doc.slug) ?? "").toLowerCase(),
+    },
+  ]),
+);
+
 function filterDocs(query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return DOCS;
-  return DOCS.filter((doc) =>
-    [doc.title, doc.nav, doc.description, doc.eyebrow, doc.slug]
-      .join(" ")
-      .toLowerCase()
-      .includes(q),
-  );
+  return DOCS.filter((doc) => {
+    const entry = SEARCH_INDEX.get(doc.slug);
+    if (!entry) return false;
+    return entry.meta.includes(q) || entry.body.includes(q);
+  });
 }
 
 function DocNavList({
@@ -98,12 +107,31 @@ export function DocsPage() {
   const rendered = useMemo(() => (raw ? renderMarkdown(raw) : null), [raw]);
 
   const [search, setSearch] = useState("");
+  const [drawerSearch, setDrawerSearch] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
   const articleRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerToggleRef = useRef<HTMLButtonElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
+  const drawerSearchRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (window.innerWidth >= 960) {
+          searchRef.current?.focus();
+          searchRef.current?.select();
+        } else {
+          setDrawerOpen(true);
+          window.setTimeout(() => drawerSearchRef.current?.focus(), 90);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useDocumentScrollProgress();
   useEscape(drawerOpen, () => setDrawerOpen(false));
@@ -243,6 +271,7 @@ export function DocsPage() {
   const docIndex = DOCS.findIndex((item) => item.slug === doc.slug);
   const readingMinutes = Math.max(2, Math.round(raw.length / 380));
   const filtered = filterDocs(search);
+  const drawerFiltered = filterDocs(drawerSearch);
 
   const jumpTo = (id: string, event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -303,7 +332,70 @@ export function DocsPage() {
               <span />
             </button>
           </div>
-          <DocNavList docs={DOCS} activeSlug={doc.slug} onSelect={() => setDrawerOpen(false)} />
+          <div className="docs-search" role="search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle
+                cx="8.6"
+                cy="8.6"
+                r="5.4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M12.8 12.8 17 17"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+            <label className="sr-only" htmlFor="docs-drawer-search">
+              筛选手册章节
+            </label>
+            <input
+              ref={drawerSearchRef}
+              id="docs-drawer-search"
+              type="search"
+              value={drawerSearch}
+              onChange={(event) => setDrawerSearch(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && drawerSearch) {
+                  event.stopPropagation();
+                  setDrawerSearch("");
+                }
+              }}
+              placeholder="筛选章节名称"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {drawerSearch ? (
+              <button
+                type="button"
+                className="docs-search__clear"
+                onClick={() => {
+                  setDrawerSearch("");
+                  drawerSearchRef.current?.focus();
+                }}
+              >
+                清除
+              </button>
+            ) : null}
+          </div>
+          {drawerFiltered.length > 0 ? (
+            <DocNavList
+              docs={drawerFiltered}
+              activeSlug={doc.slug}
+              onSelect={() => setDrawerOpen(false)}
+            />
+          ) : (
+            <div className="docs-sidebar__empty">
+              <p>没有匹配的章节。</p>
+              <button type="button" className="text-link" onClick={() => setDrawerSearch("")}>
+                清除筛选
+              </button>
+            </div>
+          )}
         </div>
         {drawerOpen ? (
           <button
@@ -324,7 +416,7 @@ export function DocsPage() {
                 <br />共 {DOCS.length} 章。
               </p>
             </div>
-            <div className="docs-search">
+            <div className="docs-search" role="search">
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
                 <circle
                   cx="8.6"
@@ -351,7 +443,13 @@ export function DocsPage() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="筛选章节"
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && search) {
+                    event.stopPropagation();
+                    setSearch("");
+                  }
+                }}
+                placeholder="筛选章节…"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -367,7 +465,11 @@ export function DocsPage() {
                 >
                   清除
                 </button>
-              ) : null}
+              ) : (
+                <kbd className="docs-search__kbd" aria-hidden="true">
+                  Ctrl K
+                </kbd>
+              )}
             </div>
             {filtered.length > 0 ? (
               <DocNavList docs={filtered} activeSlug={doc.slug} />

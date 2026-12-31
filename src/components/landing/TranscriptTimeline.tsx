@@ -101,12 +101,16 @@ export function TranscriptTimeline() {
     };
   }, [playing]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) stop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
-    },
-    [],
-  );
+    };
+  }, [stop]);
 
   const togglePlay = () => {
     if (playing) {
@@ -154,7 +158,7 @@ export function TranscriptTimeline() {
       <div className="recorder__head">
         <div className="recorder__id">
           <span className="recorder__dot" aria-hidden="true" />
-          <span>TINYASR / FIELD UNIT 01</span>
+          <span>FIELD UNIT 01</span>
         </div>
         <span className="recorder__format">16 kHz · MONO · INT4</span>
       </div>
@@ -251,8 +255,8 @@ export function TranscriptTimeline() {
 
       <div className="recorder__foot">
         <span>beam=4</span>
-        <span>full-context second pass</span>
-        <span>example timeline</span>
+        <span>full-context</span>
+        <span>INT4 QUANTIZED</span>
       </div>
     </div>
   );

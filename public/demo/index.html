@@ -10,8 +10,8 @@
 <style>
 :root {
   --paper: #efe7d7; --paper-light: #f7f2e7; --paper-deep: #e3d6bf; --ink: #15120d; --ink-soft: #3a3428;
-  --muted: #6a634f; --faint: #9a917b; --line: rgba(21, 18, 13, 0.18); --line-strong: rgba(21, 18, 13, 0.42);
-  --signal: #d94a1e; --signal-deep: #a63210; --night: #14110c; --ivory: #f2eadb; --ivory-muted: #bdb29c;
+  --muted: #5f5648; --faint: #857a67; --line: rgba(21, 18, 13, 0.18); --line-strong: rgba(21, 18, 13, 0.42);
+  --signal: #d94a1e; --signal-deep: #a63210; --signal-ink: #ad330f; --signal-btn: #b63310; --night: #14110c; --ivory: #f2eadb; --ivory-muted: #bdb29c;
   --hl: rgba(217, 74, 30, 0.22);
   --serif: "Tiny Serif SC", "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
   --sans: "Tiny Sans SC", "Instrument Sans", "Noto Sans SC", "PingFang SC", sans-serif;
@@ -44,34 +44,34 @@ a:focus-visible, button:focus-visible, select:focus-visible, label.file:focus-wi
 .mark i { display: block; width: 3px; border-radius: 2px; background: var(--ivory); }
 .mark i:nth-child(1) { height: 9px; } .mark i:nth-child(2) { height: 17px; } .mark i:nth-child(3) { height: 12px; background: var(--signal); } .mark i:nth-child(4) { height: 20px; } .mark i:nth-child(5) { height: 8px; }
 .brand-word { font-family: var(--latin); font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
-.brand-tag { font-size: 11px; letter-spacing: 0.16em; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); }
+.brand-tag { font-size: 12px; letter-spacing: 0.12em; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); }
 .topnav { display: flex; align-items: center; gap: 26px; font-size: 13px; letter-spacing: 0.06em; }
 .topnav a { text-decoration: none; color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .topnav a:hover { color: var(--ink); border-color: var(--signal); }
 
 /* intro */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding: 58px 0 44px; }
-.kicker { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
+.kicker { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
 .kicker-line { width: 42px; height: 2px; background: var(--signal); display: inline-block; }
 h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(42px, 6.2vw, 78px); line-height: 1.12; letter-spacing: -0.035em; }
-h1 em { font-style: normal; color: var(--signal); }
+h1 em { font-style: normal; color: var(--signal-ink); }
 .sub { margin: 22px 0 0; max-width: 52ch; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .stats { display: flex; gap: 0; border: 1px solid var(--line-strong); background: var(--paper-light); }
 .stats div { padding: 18px 24px; min-width: 112px; display: flex; flex-direction: column; gap: 2px; }
 .stats div + div { border-left: 1px solid var(--line); }
 .stats b { font-family: var(--latin); font-weight: 400; font-size: 34px; line-height: 1; }
-.stats span { font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+.stats span { font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
 
 /* recorder deck */
 .deck { background: var(--night); color: var(--ivory); border-radius: 14px; padding: 22px 24px 20px; box-shadow: 0 20px 50px -30px rgba(21, 18, 13, 0.55); }
 .deck-head { display: flex; justify-content: space-between; gap: 16px; font-family: var(--latin); font-style: italic; font-size: 17px; color: var(--ivory-muted); margin-bottom: 16px; }
-.deck-id { font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-muted); align-self: center; }
+.deck-id { font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: 0.16em; color: var(--ivory-muted); align-self: center; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
 button, select, label.file { font: inherit; color: var(--ink); background: var(--ivory); border: 1px solid transparent; border-radius: 8px; padding: 10px 14px; min-height: 44px; }
 button, label.file { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; justify-content: center; white-space: nowrap; transition: background .2s, color .2s, border-color .2s, transform .15s; }
 button:hover:not(:disabled), label.file:hover { transform: translateY(-1px); }
-button.primary { background: var(--signal); color: #fff8ef; font-weight: 500; padding-inline: 18px; }
-button.primary:hover:not(:disabled) { background: #ea5a2a; }
+button.primary { background: var(--signal-btn); color: #fff8ef; font-weight: 500; padding-inline: 18px; }
+button.primary:hover:not(:disabled) { background: #9f2b0d; }
 button.primary .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff8ef; display: inline-block; }
 button.on { background: var(--ivory); color: var(--signal-deep); }
 button.on:hover:not(:disabled) { background: #fff; }
@@ -80,32 +80,50 @@ label.file input { display: none; }
 button:not(.primary):not(.on) { background: transparent; color: var(--ivory); border-color: rgba(242, 234, 219, 0.28); }
 button:not(.primary):not(.on):hover:not(:disabled) { border-color: var(--ivory); }
 .field { display: inline-flex; align-items: center; gap: 8px; background: rgba(242, 234, 219, 0.08); border: 1px solid rgba(242, 234, 219, 0.16); border-radius: 8px; padding: 0 4px 0 12px; min-height: 44px; max-width: 100%; }
-.field > span { font-size: 11px; letter-spacing: 0.1em; color: var(--ivory-muted); white-space: nowrap; }
+.field > span { font-size: 12px; letter-spacing: 0.1em; color: var(--ivory-muted); white-space: nowrap; }
 .field select { background: var(--ivory); border: 0; min-height: 34px; padding: 4px 10px; min-width: 0; max-width: 260px; text-overflow: ellipsis; }
 .field-lang select { max-width: 190px; }
 #dl { margin-top: 14px; padding: 11px 14px; border: 1px solid rgba(242, 234, 219, 0.22); border-radius: 8px; font-size: 13px; color: var(--ivory); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 #dl[hidden] { display: none; }
 #status { color: var(--ivory-muted); font-size: 13px; min-height: 20px; margin-top: 14px; font-variant-numeric: tabular-nums; }
 #status:empty { margin-top: 0; }
-#lid { color: var(--ivory-muted); font-size: 11px; margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.6; }
+#lid { color: var(--ivory-muted); font-size: 12px; margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.6; }
 progress { width: 180px; height: 6px; vertical-align: middle; accent-color: var(--signal); border-radius: 99px; overflow: hidden; background: rgba(242, 234, 219, .15); border: 0; }
 progress::-webkit-progress-bar { background: rgba(242, 234, 219, .15); border-radius: 99px; }
 progress::-webkit-progress-value { background: var(--signal); border-radius: 99px; }
 progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
 
+/* signal envelope meter */
+.deck-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px 24px; align-items: stretch; }
+.deck-controls { min-width: 0; display: flex; flex-direction: column; }
+.deck-controls #status { margin-top: 14px; }
+.deck-controls #status:empty { padding-top: 0; }
+.meter { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid rgba(242, 234, 219, 0.16); border-radius: 10px; background: rgba(0, 0, 0, 0.24); transition: border-color .2s, box-shadow .2s; }
+.meter.is-rec { border-color: rgba(234, 90, 42, 0.65); box-shadow: 0 0 0 1px rgba(234, 90, 42, 0.25); }
+.meter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; letter-spacing: 0.08em; color: var(--ivory-muted); }
+.meter-title { font-family: var(--sans); }
+.meter-state { font-family: var(--sans); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(242, 234, 219, 0.2); color: var(--ivory-muted); font-size: 12px; letter-spacing: 0.04em; }
+.meter.is-rec .meter-state { color: #ff8c63; border-color: rgba(234, 90, 42, 0.55); background: rgba(217, 74, 30, 0.12); }
+.meter-scope { display: flex; align-items: center; gap: 2px; height: 72px; padding: 8px 4px; border-radius: 6px; background: repeating-linear-gradient(to right, rgba(242, 234, 219, 0.04) 0 1px, transparent 1px 25%), rgba(0, 0, 0, 0.22); border: 1px solid rgba(242, 234, 219, 0.07); }
+.meter-scope i { flex: 1; min-width: 1px; border-radius: 1px; background: rgba(242, 234, 219, 0.2); transition: height .07s linear; }
+.meter.is-rec .meter-scope i { background: var(--ivory); }
+.meter.is-rec .meter-scope i.is-sig { background: #ff8c63; }
+.meter-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ivory-muted); font-variant-numeric: tabular-nums; }
+#meter-time { color: var(--ivory); font-weight: 500; }
+
 /* transcript sheet */
 .sheet { margin-top: 22px; background: var(--paper-light); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
 .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: rgba(227, 214, 191, 0.35); }
 .sheet-title { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
-.sheet-hint { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.sheet-hint { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
 #player { margin: 12px 18px 4px; display: none; max-height: 360px; border-radius: 8px; background: #000; width: calc(100% - 36px); }
 #out { unicode-bidi: plaintext; text-align: start; padding: 20px 24px 26px; min-height: 240px; max-height: 60vh; overflow-y: auto; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 27px); line-height: 1.75; white-space: pre-wrap; letter-spacing: 0.005em; }
 .tail { color: var(--muted); }
 .w.click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background .15s, color .15s; }
 .w.click:hover { background: var(--hl); }
-.w.now { background: var(--signal); color: #fff8ef; }
-.empty { color: var(--faint); font-size: 18px; font-family: var(--sans); }
-.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+.w.now { background: var(--signal-btn); color: #fff8ef; }
+.empty { color: var(--muted); font-size: 18px; font-family: var(--sans); }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
 
 @media (max-width: 900px) {
   .shell { padding: 0 20px 42px; }
@@ -116,6 +134,9 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
   .field { flex: 1 1 220px; }
   .field select { flex: 1; max-width: none; width: 100%; }
   .field-lang select { max-width: none; }
+  .deck-body { grid-template-columns: 1fr; gap: 14px; }
+  .meter { min-height: 0; }
+  .meter-scope { height: 56px; }
 }
 @media (max-width: 640px) {
   body { background-size: 48px 48px; }
@@ -127,8 +148,8 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
   h1 { font-size: clamp(28px, 8.8vw, 42px); }
   .sub { font-size: 14px; margin-top: 16px; }
   .stats { width: 100%; }
-  .stats div { flex: 1; padding: 12px 12px; min-width: 0; }
-  .stats b { font-size: 25px; } .stats span { font-size: 10px; }
+  .stats div { flex: 1; padding: 12px 10px; min-width: 0; }
+  .stats b { font-size: 24px; } .stats span { font-size: 12px; }
   .deck { padding: 16px 14px; border-radius: 12px; }
   .deck-head { margin-bottom: 12px; align-items: center; }
   .deck-id { display: none; }
@@ -142,7 +163,7 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
 }
 @media (max-width: 360px) {
   .topbar { flex-wrap: wrap; row-gap: 4px; }
-  .topnav { gap: 12px; font-size: 11px; }
+  .topnav { gap: 12px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -180,17 +201,33 @@ progress::-moz-progress-bar { background: var(--signal); border-radius: 99px; }
 
   <section class="deck" id="deck" tabindex="-1" aria-label="录音与转写控制台">
     <div class="deck-head"><span>Recorder desk</span><span class="deck-id">TINYASR · WEBASSEMBLY · ON-DEVICE</span></div>
-    <div class="bar">
-      <button id="mic" class="primary" disabled><span class="dot" aria-hidden="true"></span>录制</button>
-      <label class="field"><span>模型</span><select id="model" aria-label="模型" disabled></select></label>
-      <label class="field field-lang"><span>语言</span><select id="lang" aria-label="语言" disabled></select></label>
-      <label class="file" id="filebtn">转写文件…<input type="file" id="file" accept="audio/*,video/*" disabled></label>
-      <button id="clear" disabled>清空</button>
-      <button id="save" hidden>保存录音</button>
+    <div class="deck-body">
+      <div class="deck-controls">
+        <div class="bar">
+          <button id="mic" class="primary" disabled><span class="dot" aria-hidden="true"></span>录制</button>
+          <label class="field"><span>模型</span><select id="model" aria-label="模型" disabled></select></label>
+          <label class="field field-lang"><span>语言</span><select id="lang" aria-label="语言" disabled></select></label>
+          <label class="file" id="filebtn">转写文件…<input type="file" id="file" accept="audio/*,video/*" disabled></label>
+          <button id="clear" disabled>清空</button>
+          <button id="save" hidden>保存录音</button>
+        </div>
+        <div id="dl" hidden></div>
+        <div id="status" role="status" aria-live="polite">正在准备引擎…</div>
+        <div id="lid" hidden></div>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true">
+        <div class="meter-head">
+          <span class="meter-title">输入电平包络</span>
+          <span class="meter-state" id="meter-state">待机 STANDBY</span>
+        </div>
+        <div class="meter-scope" id="meter-scope"></div>
+        <div class="meter-foot">
+          <span id="meter-db">峰值 — dBFS</span>
+          <span id="meter-time">00:00.0</span>
+          <span>16 kHz</span>
+        </div>
+      </div>
     </div>
-    <div id="dl" hidden></div>
-    <div id="status" role="status" aria-live="polite">正在准备引擎…</div>
-    <div id="lid" hidden></div>
   </section>
 
   <section class="sheet" aria-label="转写结果">
@@ -810,6 +847,65 @@ function showLid(r, sec, minP) {
 
 
 $("model").onchange = fillLangs;
+// Live signal envelope meter: draws the peak/RMS envelope of the exact PCM chunks sent to the worker.
+const METER_N = 48;
+const meterEl = $("meter");
+const meterBars = [];
+const idleShape = i => 12 + 34 * Math.pow(Math.sin((i / METER_N) * Math.PI), 1.4) + (i % 5) * 2.5;
+for (let i = 0; i < METER_N; i++) {
+  const b = document.createElement("i");
+  b.style.height = idleShape(i).toFixed(1) + "%";
+  $("meter-scope").appendChild(b);
+  meterBars.push(b);
+}
+const meterData = new Array(METER_N).fill(0);
+let meterActive = false, meterStartAt = 0, meterPeakHold = 0, meterDbAt = 0, meterClock = 0;
+function meterPush(chunk) {
+  if (!meterActive) return;
+  let pk = 0, sq = 0;
+  for (let i = 0; i < chunk.length; i++) { const v = chunk[i], a = v < 0 ? -v : v; if (a > pk) pk = a; sq += v * v; }
+  const rms = Math.sqrt(sq / Math.max(1, chunk.length));
+  meterData.push(Math.min(1, Math.max(pk, rms * 2.2)));
+  meterData.shift();
+  for (let i = 0; i < METER_N; i++) {
+    const v = meterData[i], b = meterBars[i];
+    b.style.height = Math.max(9, Math.min(100, v * 125)).toFixed(1) + "%";
+    b.classList.toggle("is-sig", v > 0.32);
+  }
+  meterPeakHold = Math.max(meterPeakHold, rms);
+  const now = performance.now();
+  if (now - meterDbAt > 140) {
+    meterDbAt = now;
+    const db = 20 * Math.log10(Math.max(1e-5, meterPeakHold));
+    $("meter-db").textContent = "峰值 " + Math.round(db) + " dBFS";
+    meterPeakHold *= 0.6;
+  }
+}
+function meterStart() {
+  meterActive = true;
+  meterData.fill(0);
+  meterStartAt = performance.now();
+  meterEl.classList.add("is-rec");
+  $("meter-state").textContent = "录制中 REC";
+  clearInterval(meterClock);
+  meterClock = setInterval(() => {
+    const sec = (performance.now() - meterStartAt) / 1000;
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = (sec % 60).toFixed(1).padStart(4, "0");
+    $("meter-time").textContent = mm + ":" + ss;
+  }, 100);
+}
+function meterStop() {
+  meterActive = false;
+  clearInterval(meterClock);
+  meterClock = 0;
+  meterEl.classList.remove("is-rec");
+  $("meter-state").textContent = "待机 STANDBY";
+  $("meter-db").textContent = "峰值 — dBFS";
+  $("meter-time").textContent = "00:00.0";
+  meterBars.forEach((b, i) => { b.classList.remove("is-sig"); b.style.height = idleShape(i).toFixed(1) + "%"; });
+}
+
 $("mic").onclick = async () => {
   if (recording) { stopMic(); return; }
   fileMode = false; $("player").style.display = "none"; $("save").hidden = true;
@@ -824,6 +920,7 @@ $("mic").onclick = async () => {
     const rec = { lang: startLang, file: MODELS[mi].file, step: 0, busy: false, done: false, para: paras[paras.length - 1] };
     let peak = 0, heard = 0, raw = true;
     const onChunk = x => {
+      meterPush(x);
       for (const v of x) peak = Math.max(peak, Math.abs(v));
       heard += x.length;
       // 2 s of (near) zeros from the raw microphone: some setups only deliver sound with the browser's own processing
@@ -845,9 +942,10 @@ $("mic").onclick = async () => {
     const { stream, ctx } = await openMic(true, onChunk);
     worker.postMessage({ type: "start", file: MODELS[mi].file, lang: code(MODELS[mi].file, startLang || theLang()) });
     recording = { stream, ctx, rec };
+    meterStart();
     $("mic").disabled = false; $("mic").textContent = "■ 停止"; $("mic").classList.add("on");
     status(auto() ? `正在聆听…（${esc(langName(startLang))}，正在识别语言）` : `正在聆听…（${esc(langName(theLang()))}）`);
-  } catch (err) { busy(false); status("麦克风：" + esc(err.message)); }
+  } catch (err) { meterStop(); busy(false); status("麦克风：" + esc(err.message)); }
 };
 // one detection at a time, at 1, 2 and 5 s of speech (pauses do not count); a sure answer that is not the current language switches
 // (the model downloads if needed; the recording so far is replayed into it)
@@ -932,6 +1030,7 @@ function stopMic() {
   const r = recording; recording = null;
   if (r.rec) r.rec.done = true;
   closeMic(r);
+  meterStop();
   if (auto() && r.rec && !r.rec.cleared) finalCheck(r.rec);
   worker.postMessage({ type: "stop" });
   $("mic").textContent = "● 录制"; $("mic").classList.remove("on"); busy(false);

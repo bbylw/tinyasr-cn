@@ -3,9 +3,9 @@ import { DemoAnchor } from "../ui/Logo";
 import { TranscriptTimeline } from "./TranscriptTimeline";
 
 const SPECS = [
-  { value: "30–38", unit: "MiB", label: "单个模型，gzip 压缩" },
+  { value: "30–38", unit: "MiB", label: "gzip 模型体积" },
   { value: "75", unit: "种", label: "语言与文字变体" },
-  { value: "155×", unit: "", label: "实时转写 · M5 Pro 四线程" },
+  { value: "155×", unit: "", label: "M5 Pro 实时倍率" },
 ];
 
 const RULER = ["00:00", "00:02", "00:04", "00:06", "00:08", "00:10", "00:12", "00:14"];

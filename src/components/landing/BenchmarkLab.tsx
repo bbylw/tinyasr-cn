@@ -18,11 +18,11 @@ type Row = {
 
 const ROWS = rawBenchmarks as Row[];
 
-const SYSTEMS: Array<{ key: SystemKey; label: string; short: string; className: string }> = [
-  { key: "tinyasr", label: "tinyasr", short: "T", className: "tiny" },
-  { key: "appleSpeech", label: "Apple Speech", short: "A", className: "apple" },
-  { key: "mlkit", label: "MLKit", short: "M", className: "mlkit" },
-  { key: "appleDict", label: "Apple Dict", short: "D", className: "dict" },
+const SYSTEMS: Array<{ key: SystemKey; label: string; className: string }> = [
+  { key: "tinyasr", label: "tinyasr", className: "tiny" },
+  { key: "appleSpeech", label: "Apple Speech", className: "apple" },
+  { key: "mlkit", label: "MLKit", className: "mlkit" },
+  { key: "appleDict", label: "Apple Dict", className: "dict" },
 ];
 
 const CN_ROWS = ROWS.filter((row) =>
@@ -35,6 +35,10 @@ function parseMetric(cell: Cell, metric: Metric): number | null {
   if (parts.length < 2 || parts.some((n) => Number.isNaN(n))) return null;
   const value = metric === "wer" ? parts[0] : parts[1];
   return Number.isNaN(value) ? null : value;
+}
+
+function formatTick(value: number): string {
+  return Number(value.toFixed(1)).toString();
 }
 
 export function BenchmarkLab() {
@@ -55,18 +59,25 @@ export function BenchmarkLab() {
     }).filter((item) => item.values.tinyasr !== null);
 
     list.sort((a, b) => (a.values.tinyasr ?? 999) - (b.values.tinyasr ?? 999));
-    const maxRaw = Math.max(
-      1,
-      ...list.flatMap((item) =>
-        Object.values(item.values).filter((value): value is number => value !== null),
-      ),
-    );
-    const max = Math.max(10, Math.ceil(maxRaw / 10) * 10);
+
+    // Scale around tinyasr's typical error band so small differences stay legible;
+    // rare competitor outliers are capped with a visible break notch and exact label.
+    const tinySorted = list.map((item) => item.values.tinyasr as number).sort((a, b) => a - b);
+    const p75 = tinySorted[Math.floor(tinySorted.length * 0.75)] ?? 10;
+    const step = metric === "wer" ? 20 : 10;
+    const max = Math.max(step * 2, Math.ceil((p75 * 2.2) / step) * step);
+
     return { list, max };
   }, [dataset, metric]);
 
   const visible = expanded ? rows.list : rows.list.slice(0, 12);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => Math.round(rows.max * ratio));
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => formatTick(rows.max * ratio));
+  const hasOutlier = visible.some(({ values }) =>
+    SYSTEMS.some((system) => {
+      const v = values[system.key];
+      return v !== null && v > rows.max;
+    }),
+  );
 
   return (
     <section id="benchmarks" className="section lab" aria-labelledby="benchmarks-title">
@@ -154,7 +165,9 @@ export function BenchmarkLab() {
                   <tr>
                     <th scope="col">语言</th>
                     <th scope="col">tinyasr</th>
-                    <th scope="col">Apple Speech</th>
+                    <th scope="col">
+                      Apple <span>Speech</span>
+                    </th>
                     <th scope="col">MLKit</th>
                   </tr>
                 </thead>
@@ -172,8 +185,8 @@ export function BenchmarkLab() {
                 </tbody>
               </table>
               <p className="lab__focus-note">
-                原表对中文、粤语等语言只列单指标，此处按原样呈现，不与右侧 WER / CER 混排。—
-                表示原表未报告。
+                原表对中文、粤语等语言只列单指标，此处按原样呈现，不与右侧 WER / CER
+                混排；「—」表示原表未报告。
               </p>
               <a
                 className="lab__focus-link text-link"
@@ -182,78 +195,99 @@ export function BenchmarkLab() {
                 rel="noreferrer"
               >
                 打开完整基准页
+                <span className="sr-only">（新标签页打开）</span>
               </a>
             </aside>
 
             <div className="lab__chart-wrap">
               <div className="lab__chart-head">
-                <div>
+                <div className="lab__chart-heading">
                   <span className="lab__chart-kicker">
                     {dataset === "fleurs" ? "FLEURS" : "Common Voice 17"} · {metric.toUpperCase()}
                   </span>
                   <p className="lab__chart-title">
-                    共 {rows.list.length} 种报告完整双指标的语言 · 当前显示 {visible.length} 种 · 按
+                    共 {rows.list.length} 种报告当前指标的语言 · 当前显示 {visible.length} 种 · 按
                     tinyasr 升序
                   </p>
                 </div>
                 <div className="lab__axis" aria-hidden="true">
-                  {ticks.map((tick) => (
-                    <span key={tick}>{tick}</span>
+                  {ticks.map((tick, index) => (
+                    <span
+                      key={`${tick}-${index}`}
+                      style={{
+                        left: `${(index / (ticks.length - 1)) * 100}%`,
+                        transform:
+                          index === 0
+                            ? "none"
+                            : index === ticks.length - 1
+                              ? "translateX(-100%)"
+                              : "translateX(-50%)",
+                      }}
+                    >
+                      {tick}
+                    </span>
                   ))}
                 </div>
               </div>
 
               <div className="lab__rows">
-                {visible.map(({ row, values }) => (
-                  <article key={row.language} className="lab__row">
-                    <div className="lab__row-head">
-                      <h3 className="lab__row-name">
-                        {row.zh}
-                        <span>{row.size}</span>
-                      </h3>
-                      <div className="lab__values">
-                        {SYSTEMS.map((system) => {
-                          const value = values[system.key];
-                          return (
-                            <span
-                              key={system.key}
-                              className={`lab__value lab__value--${system.className}${system.key === "tinyasr" ? " is-primary" : ""}`}
-                            >
-                              <i aria-hidden="true">{system.short}</i>
-                              {value === null ? "—" : value.toFixed(1)}
-                            </span>
-                          );
-                        })}
+                {visible.map(({ row, values }) => {
+                  const summary = SYSTEMS.map(
+                    (system) =>
+                      `${system.label} ${values[system.key] === null ? "未报告" : values[system.key]!.toFixed(1)}`,
+                  ).join("，");
+                  return (
+                    <article key={row.language} className="lab__row">
+                      <div className="lab__row-head">
+                        <h3 className="lab__row-name">
+                          {row.zh}
+                          <span>{row.size}</span>
+                        </h3>
+                        <span className="lab__row-en">{row.language}</span>
                       </div>
-                    </div>
-                    <div className="lab__plot" aria-hidden="true">
-                      {[0, 0.25, 0.5, 0.75, 1].map((ratio) => (
-                        <span
-                          key={ratio}
-                          className="lab__gridline"
-                          style={{ left: `${ratio * 100}%` }}
-                        />
-                      ))}
-                      <div className="lab__bars">
-                        {SYSTEMS.map((system) => {
-                          const value = values[system.key];
-                          const scale = value === null ? 0 : Math.max(0.004, value / rows.max);
-                          return (
+                      <div className="lab__plot">
+                        <div className="lab__gridlines" aria-hidden="true">
+                          {[0, 0.25, 0.5, 0.75, 1].map((ratio) => (
                             <span
-                              key={system.key}
-                              className={`lab__bar-track lab__bar-track--${system.className}`}
-                            >
-                              <span
-                                className="lab__bar-fill"
-                                style={{ transform: `scaleX(${scale})` }}
-                              />
-                            </span>
-                          );
-                        })}
+                              key={ratio}
+                              className="lab__gridline"
+                              style={{ left: `${ratio * 100}%` }}
+                            />
+                          ))}
+                        </div>
+                        <div
+                          className="lab__bars"
+                          role="img"
+                          aria-label={`${row.zh}（越低越好）：${summary}`}
+                        >
+                          {SYSTEMS.map((system) => {
+                            const value = values[system.key];
+                            const ratio =
+                              value === null ? 0 : Math.min(1, Math.max(0.004, value / rows.max));
+                            const over = value !== null && value > rows.max;
+                            return (
+                              <div
+                                key={system.key}
+                                className={`lab__bar-item lab__bar-item--${system.className}`}
+                                title={`${system.label}：${value === null ? "未报告" : `${value.toFixed(1)}${over ? `（超出当前刻度 ${rows.max}）` : ""}`}`}
+                              >
+                                <span className={`lab__bar-track${over ? " is-over" : ""}`}>
+                                  <span
+                                    className="lab__bar-fill"
+                                    style={{ width: `${(ratio * 100).toFixed(2)}%` }}
+                                  />
+                                </span>
+                                <span className="lab__bar-val">
+                                  {value === null ? "—" : value.toFixed(1)}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
 
               <div className="lab__chart-foot">
@@ -271,7 +305,10 @@ export function BenchmarkLab() {
                 )}
                 <p className="lab__source">
                   数据整理自 tinyasr 官方基准表的 FLEURS 与 Common Voice 17
-                  结果；仅报告单一指标的语言不进入本图。
+                  结果；未报告所选指标的系统以 — 标示。
+                  {hasOutlier
+                    ? ` 条形端头斜纹表示数值超出当前刻度上限（${rows.max}%），真实数值以右侧标签为准。`
+                    : ""}
                 </p>
               </div>
             </div>

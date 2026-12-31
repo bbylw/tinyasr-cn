@@ -74,23 +74,44 @@ export function TwoPass() {
                 </span>
               </div>
 
-              <div className="twopass__timeline" aria-hidden="true">
-                <div className="twopass__timeline-base" />
-                <div className="twopass__timeline-fill" />
-                {isSecond ? (
-                  <>
-                    <span className="twopass__bracket twopass__bracket--a">第 1 句</span>
-                    <span className="twopass__bracket twopass__bracket--b">第 2 句</span>
-                    <span className="twopass__beam">beam × 4</span>
-                  </>
-                ) : (
-                  <span className="twopass__stream-cursor">now</span>
-                )}
-                {[0, 20, 40, 60, 80, 100].map((pos) => (
-                  <span key={pos} className="twopass__tick" style={{ left: `${pos}%` }}>
-                    <i>{(pos * 0.064).toFixed(1)}s</i>
-                  </span>
-                ))}
+              <div className="twopass__timeline" aria-hidden="true" data-mode={mode}>
+                <div className="twopass__stage-tags">
+                  {isSecond ? (
+                    <div className="twopass__brackets">
+                      <span className="twopass__bracket">第 1 句</span>
+                      <span className="twopass__bracket is-b">第 2 句</span>
+                      <span className="twopass__beam-chip">beam × 4</span>
+                    </div>
+                  ) : (
+                    <span className="twopass__stream-cursor">now · 实时</span>
+                  )}
+                </div>
+
+                <div className="twopass__track">
+                  <div className="twopass__timeline-base" />
+                  <div className="twopass__timeline-fill" />
+                  {!isSecond ? <span className="twopass__cursor-line" /> : null}
+                </div>
+
+                <div className="twopass__ticks">
+                  {[0, 20, 40, 60, 80, 100].map((pos) => (
+                    <span
+                      key={pos}
+                      className="twopass__tick"
+                      style={{
+                        left: `${pos}%`,
+                        transform:
+                          pos === 0
+                            ? "none"
+                            : pos === 100
+                              ? "translateX(-100%)"
+                              : "translateX(-50%)",
+                      }}
+                    >
+                      {(pos * 0.064).toFixed(1)}s
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="twopass__compare">

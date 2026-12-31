@@ -59,10 +59,29 @@ const faces = [
   { family: "serif", weight: 900, file: "NotoSerifCJK-Black.ttc" },
 ];
 
+const FALLBACK_FONTS = {
+  sans: {
+    400: "NotoSansCJK-Regular.ttc",
+    500: "NotoSansCJK-Regular.ttc",
+    700: "NotoSansCJK-Bold.ttc",
+  },
+  serif: {
+    600: "NotoSerifCJK-Bold.ttc",
+    900: "NotoSerifCJK-Bold.ttc",
+  },
+};
+
 for (const face of faces) {
-  const source = `/usr/share/fonts/opentype/noto/${face.file}`;
+  const preferred = `/usr/share/fonts/opentype/noto/${face.file}`;
+  const fallback = `/usr/share/fonts/opentype/noto/${FALLBACK_FONTS[face.family][face.weight]}`;
+  const source = existsSync(preferred) ? preferred : fallback;
+  if (!existsSync(source)) {
+    throw new Error(`找不到 Noto CJK 源字体：${preferred} 或 ${fallback}`);
+  }
   const target = join(outDir, `tinyasr-${face.family}-sc-${face.weight}.woff2`);
-  execFileSync("pyftsubset", [
+  execFileSync("python3", [
+    "-m",
+    "fontTools.subset",
     source,
     "--font-number=2",
     `--text-file=${charsetFile}`,

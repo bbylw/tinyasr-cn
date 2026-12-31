@@ -46,11 +46,14 @@
   --paper-raw: #d9cdb6;
   --ink: #15120d;
   --ink-soft: #3b352b;
-  --ink-mute: #756b5b;
-  --ink-faint: #a39782;
+  --ink-mute: #5f5648;
+  --ink-faint: #857a67;
   --signal: #d94a1e;
   --signal-bright: #ea5a2a;
   --signal-deep: #a63210;
+  --signal-ink: #ad330f;
+  --signal-btn: #b63310;
+  --signal-on-night: #ff8c63;
   --night: #14110c;
   --night-2: #1c1812;
   --night-3: #262017;
@@ -122,7 +125,7 @@ body.menu-open {
 }
 
 ::selection {
-  background: var(--signal);
+  background: var(--signal-btn);
   color: var(--ivory);
 }
 
@@ -216,11 +219,11 @@ button {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--ink-mute);
@@ -244,8 +247,8 @@ button {
 
 .mono-note {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
@@ -265,7 +268,7 @@ button {
 }
 
 .text-link:hover {
-  color: var(--signal);
+  color: var(--signal-ink);
   text-decoration-color: currentColor;
 }
 
@@ -313,12 +316,12 @@ button {
 }
 
 .button--ink:hover {
-  background: var(--signal);
+  background: var(--signal-btn);
   color: var(--ivory);
 }
 
 .button--signal {
-  background: var(--signal);
+  background: var(--signal-btn);
   color: var(--ivory);
 }
 
@@ -342,7 +345,7 @@ button {
 }
 
 .button--ivory:hover {
-  background: var(--signal);
+  background: var(--signal-btn);
   color: var(--ivory);
 }
 
@@ -367,9 +370,9 @@ button {
   border: 1px solid currentColor;
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  opacity: 0.65;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 1;
   transition:
     opacity 0.2s var(--ease-soft),
     background-color 0.2s var(--ease-soft),
@@ -383,8 +386,8 @@ button {
 
 .copy-button[data-state="done"] {
   opacity: 1;
-  background: var(--signal);
-  border-color: var(--signal);
+  background: var(--signal-btn);
+  border-color: var(--signal-btn);
   color: var(--ivory);
 }
 
@@ -548,7 +551,7 @@ button {
 }
 
 .site-header__github:hover {
-  color: var(--signal);
+  color: var(--signal-ink);
 }
 
 .site-header__progress {
@@ -663,7 +666,7 @@ button {
 
 .mobile-menu__num {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--signal-bright);
 }
@@ -695,17 +698,21 @@ button {
 .section-head__meta {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.8rem;
   margin-bottom: 1.35rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .section-head__index {
-  color: var(--signal);
+  color: var(--signal-ink);
   font-weight: 600;
+}
+
+.section-head--ivory .section-head__index {
+  color: var(--signal-on-night);
 }
 
 .section-head__rule {
@@ -802,7 +809,7 @@ button {
 
 .chapter-rail {
   position: fixed;
-  right: 0.9rem;
+  right: 1rem;
   top: 50%;
   z-index: 40;
   transform: translateY(-50%);
@@ -812,55 +819,76 @@ button {
 .chapter-rail__list {
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
-  align-items: flex-end;
+  gap: 0.35rem;
+  align-items: stretch;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(247, 242, 231, 0.92);
+  box-shadow: 0 14px 30px -22px rgba(21, 18, 13, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .chapter-rail__item {
+  position: relative;
   display: inline-flex;
   flex-direction: row-reverse;
   align-items: center;
-  gap: 0.55rem;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  min-height: 30px;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-mute);
-  transition: color 0.25s var(--ease-soft);
-}
-
-.chapter-rail__num {
-  opacity: 0.55;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  transition: color 0.2s var(--ease-soft);
 }
 
 .chapter-rail__dot {
+  flex: none;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: var(--ink-faint);
   transition:
-    transform 0.3s var(--ease),
-    background-color 0.25s var(--ease-soft);
+    transform 0.25s var(--ease),
+    background-color 0.2s var(--ease-soft);
 }
 
 .chapter-rail__label {
-  max-width: 0;
-  overflow: hidden;
+  position: absolute;
+  right: calc(100% + 0.85rem);
+  top: 50%;
+  transform: translate(6px, -50%);
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper-light);
+  box-shadow: 0 10px 24px -16px rgba(21, 18, 13, 0.5);
+  color: var(--ink);
+  font-size: 0.78rem;
   white-space: nowrap;
   opacity: 0;
+  pointer-events: none;
   transition:
-    max-width 0.35s var(--ease),
-    opacity 0.25s var(--ease-soft);
+    opacity 0.2s var(--ease-soft),
+    transform 0.25s var(--ease);
 }
 
 .chapter-rail__item:hover,
-.chapter-rail__item:focus-visible,
-.chapter-rail__item.is-active {
+.chapter-rail__item:focus-visible {
   color: var(--ink);
+}
+
+.chapter-rail__item.is-active {
+  color: var(--signal-ink);
+  font-weight: 600;
 }
 
 .chapter-rail__item:hover .chapter-rail__label,
 .chapter-rail__item:focus-visible .chapter-rail__label {
-  max-width: 6rem;
+  transform: translate(0, -50%);
   opacity: 1;
 }
 
@@ -948,7 +976,7 @@ button {
 .site-footer__label {
   margin-bottom: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ivory-mute);
