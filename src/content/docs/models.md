@@ -1,3 +1,23 @@
+## 模型清单与版本规则
+
+全部可下载文件的清单位于 HuggingFace：
+
+**https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models.json**
+
+清单当前为 v10，共 40 条：37 个语音模型，以及 `silero-vad`、`tinylid`、`tinypar` 三个配套模型。每条记录形如：
+
+```json
+{ "languages": ["hi", "hi-Deva", "mr", "mr-Deva", "ur"], "model": "https://…/hi-mr-ur.tzf.gz", "version": 10 }
+```
+
+- `languages`：该文件面向的语言代码，默认变体排在最前；`tinylid`、`tinypar`、`silero-vad` 不是语言代码，而是配套模型。
+- `model`：gzip 压缩文件的直链，解压后再加载。
+- `version`：使用该文件所需的最低 `tinyasr_version()`。
+
+**版本规则**：对每个语言代码，取 `version` 不高于当前库版本的最高条目；更高版本完全忽略，不展示、不下载也不加载。必须按语言代码解析而不是按文件解析，因为新版本可能重新组合语言包。配套模型遵循同一规则；比较代码时忽略大小写，并把 `_` 视为 `-`（库对 `sr-Latn` 报告的是 `sr_latn`）。
+
+客户端应缓存整份清单并在每次启动时重新解析，约每天或应用更新后再拉取；更新时保留旧文件直到新文件就绪，加载失败则删除并重新下载。模型文件由 HuggingFace 分发，官方计划今后从代码树移除 `models/` 目录，避免克隆时拉取上 GB 的文件。完整流程见[应用接入指南](/docs/integration)。
+
 ## 文件清单
 
 运行 tinyasr 需要识别模型与 VAD；段落模型和语种识别模型按需添加。
@@ -10,7 +30,7 @@
 | `tinypar.tpar` | 可选 | `tinyasr_set_para` / `tinyasr_set_para_file` | TPAR4 INT4 段落 / 换行模型，约 700 KB |
 | `tinylid.bin` | 可选 | `tinylid_load` | 4-bit Whisper-tiny 语种识别模型，约 4 MiB |
 
-模型文件以压缩包形式分发，库读取的是解压后的原始文件。若直接读取 `.tzf.gz`，`tinyasr_load` 会返回 NULL 并给出原因。
+模型文件以 gzip 压缩形式分发，库读取的是解压后的原始文件。若直接读取 `.tzf.gz`，`tinyasr_load` 会返回 NULL 并给出原因。清单里 `silero-vad` 始终需要，`tinylid` 与 `tinypar` 分别对应语种识别与长文本分段。
 
 ## .tzf 识别模型
 
@@ -86,7 +106,7 @@ tinyasr_models *m = tinyasr_load(asr_bytes, asr_len, vad_bytes, vad_len, err, si
 | `ar.tzf.gz` | 阿拉伯语（标准语与 11 种地区方言） |
 | `hi-mr-ur.tzf.gz` | 印地语、马拉地语、乌尔都语 |
 
-完整的 37 个按需模型包、94 个语言 / 文字代码可在首页的[模型图谱](/#models)中搜索与展开查看。
+完整的 37 个语音模型包、94 个语言 / 文字代码可在首页的[模型图谱](/#models)中搜索、展开并获取 HuggingFace 下载链接与清单版本。
 
 ## 语种识别模型 tinylid
 

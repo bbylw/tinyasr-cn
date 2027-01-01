@@ -7,11 +7,20 @@ export type ModelInfo = {
   name: string;
   langs: string[];
   mb: number;
+  url: string;
+  version: number;
   zhName: string;
   region: ModelRegion;
 };
 
-type RawModel = { file: string; name: string; langs: string[]; mb: number };
+type RawModel = {
+  file: string;
+  name: string;
+  langs: string[];
+  mb: number;
+  url: string;
+  version: number;
+};
 
 const META: Record<string, { zhName: string; region: ModelRegion }> = {
   "en-ru-uk.tzf": { zhName: "英语 · 俄语 · 乌克兰语", region: "欧洲" },
@@ -42,7 +51,7 @@ const META: Record<string, { zhName: string; region: ModelRegion }> = {
   "th-lo.tzf": { zhName: "泰语 · 老挝语", region: "东南亚" },
   "my.tzf": { zhName: "缅甸语", region: "东南亚" },
   "gu-bn-pa-si-or-as.tzf": {
-    zhName: "古吉拉特语 · 孟加拉语 · 旁遮普语 · 僧伽罗语 · 奥里亚语 · 阿萨姆语",
+    zhName: "古吉拉特语 · 旁遮普语 · 僧伽罗语 · 奥里亚语 · 阿萨姆语",
     region: "南亚",
   },
   "ta-te-kn-ml.tzf": { zhName: "泰米尔语 · 泰卢固语 · 卡纳达语 · 马拉雅拉姆语", region: "南亚" },
@@ -104,7 +113,7 @@ export const LANG_LABELS: Record<string, string> = {
   sk: "斯洛伐克语",
   bg: "保加利亚语",
   sr: "塞尔维亚语",
-  sr_latn: "塞尔维亚语（拉丁）",
+  "sr-Latn": "塞尔维亚语（拉丁）",
   hr: "克罗地亚语",
   bs: "波斯尼亚语",
   sl: "斯洛文尼亚语",
@@ -175,12 +184,65 @@ export const REGIONS: Array<"全部" | ModelRegion> = [
   "其他",
 ];
 
+export const MODEL_MANIFEST_URL =
+  "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models.json";
+
+export const MODEL_MANIFEST_VERSION = 10;
+
+export type HelperModel = {
+  key: string;
+  name: string;
+  file: string;
+  mb: string;
+  role: string;
+  required: boolean;
+  url: string;
+  version: number;
+};
+
+const HF_MODELS = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/";
+
+export const MODEL_HELPERS: HelperModel[] = [
+  {
+    key: "silero-vad",
+    name: "Silero VAD",
+    file: "silero_vad.onnx.gz",
+    mb: "约 2 MiB",
+    role: "找出语音段，推理时始终需要",
+    required: true,
+    url: `${HF_MODELS}silero_vad.onnx.gz`,
+    version: 10,
+  },
+  {
+    key: "tinylid",
+    name: "tinylid",
+    file: "tinylid.bin.gz",
+    mb: "约 4 MiB",
+    role: "自动识别 78 种口语语种",
+    required: false,
+    url: `${HF_MODELS}tinylid.bin.gz`,
+    version: 10,
+  },
+  {
+    key: "tinypar",
+    name: "tinypar",
+    file: "tinypar.tpar.gz",
+    mb: "约 0.7 MiB",
+    role: "长文本分段与段落整理",
+    required: false,
+    url: `${HF_MODELS}tinypar.tpar.gz`,
+    version: 10,
+  },
+];
+
 export const MODEL_STATS = {
   bundles: MODELS.length,
   codes: new Set(MODELS.flatMap((m) => m.langs)).size,
   minMb: Math.min(...MODELS.map((m) => m.mb)),
   maxMb: Math.max(...MODELS.map((m) => m.mb)),
   totalMb: MODELS.reduce((sum, m) => sum + m.mb, 0),
+  helpers: MODEL_HELPERS.length,
+  manifestVersion: MODEL_MANIFEST_VERSION,
 };
 
 export function langLabel(code: string) {

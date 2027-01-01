@@ -28,11 +28,12 @@ tinyasr_models *m = tinyasr_load_file(
     "zh.tzf", "silero_vad.onnx", err, sizeof err);
 tinyasr_set_para_file(m, "tinypar.tpar", err, sizeof err);
 
+// 模型来自 models.json（version <= tinyasr_version()）
 // 一次识别只接受一个语言代码
 tinyasr_session *s = tinyasr_session_new(
     m, "zh-Hans", NULL, 4, 0, err, sizeof err);
 
-// 16 kHz · 单声道 · float32 · [-1, 1]
+// 16 kHz · 单声道 · float32 · [-1, 1] · 阻塞调用放后台线程
 const char *events = tinyasr_session_push(s, pcm, n);
 puts(events);  // JSON 数组：partial / commit / eou
 
@@ -98,23 +99,28 @@ const HIGHLIGHTED: Record<CodeId, string> = {
 const STEPS = [
   {
     index: "01",
-    title: "解压模型",
-    body: "把 .tzf.gz 解压成未压缩的 .tzf 识别模型；VAD 使用 Silero ONNX v5 或 v6，另可加 tinypar 段落模型。",
+    title: "构建静态库",
+    body: "克隆源码，按目标平台用 --features c-api 构建 libtinyasr.a；链接 tinyasr.h 与 tinylid.h，Android 经 JNI 桥接，浏览器直接复用 web/。",
   },
   {
     index: "02",
-    title: "加载与线程",
-    body: "调用 tinyasr_load 或 tinyasr_load_file，再按需设置线程数、自定义并行池或词偏置。",
+    title: "读取模型清单",
+    body: "从 HuggingFace 拉取 models.json，按语言代码选出不高于 tinyasr_version() 的最高版本；语音模型之外，silero-vad 必需，tinylid 与 tinypar 可选。",
   },
   {
     index: "03",
-    title: "推入音频",
-    body: "统一输入 16 kHz、单声道、float32、[-1, 1] 的 PCM；一次识别只传一个语言代码。",
+    title: "选择语言",
+    body: "一次识别只传一个代码。用户选过就用保存的变体，否则用 tinylid 在候选语言中检测；界面始终显示当前语言，并允许一键更改。",
   },
   {
     index: "04",
+    title: "推入音频",
+    body: "统一输入 16 kHz、单声道、float32、[-1, 1] 的 PCM；阻塞调用放在后台线程，流式会话逐块 push，换语言时新建会话并重推已录音频。",
+  },
+  {
+    index: "05",
     title: "消费事件",
-    body: "读取 UTF-8 JSON 事件：partial、commit、replace、eou，或文件模式的段落迭代器。",
+    body: "解析 UTF-8 JSON 事件：partial 只用于显示，commit 追加最终词，replace 替换全文，eou 判断句末；文件模式则迭代整段结果。",
   },
 ];
 
@@ -130,8 +136,8 @@ export function Integrate() {
             id="integrate-title"
             index="05"
             latin="Integrate"
-            title="零依赖内核，接入只需四步。"
-            lead="一套 Rust 内核，三种调用姿势。没有运行时、没有第三方依赖；每个 API 都围绕同一种音频格式和同一种事件流展开。"
+            title="零依赖内核，接入只需五步。"
+            lead="一套 Rust 内核，三种调用姿势。从静态库、模型清单到候选语言与事件流，每个 API 都围绕同一种音频格式展开；完整应用侧流程见应用接入指南。"
           />
         </Reveal>
 
@@ -155,6 +161,9 @@ export function Integrate() {
                 <li>x86_64 · AVX-512 VNNI / AVX2</li>
                 <li>WASM · SIMD128 / Relaxed SIMD</li>
               </ul>
+              <Link to="/docs/integration" className="text-link integrate__guide-link">
+                阅读应用接入指南：模型版本、候选语言与事件语义
+              </Link>
             </div>
           </Reveal>
 

@@ -1,5 +1,14 @@
 import { useMemo, useState } from "react";
-import { MODELS, MODEL_STATS, REGIONS, langLabel, type ModelInfo } from "../../data/models";
+import {
+  MODELS,
+  MODEL_HELPERS,
+  MODEL_MANIFEST_URL,
+  MODEL_STATS,
+  REGIONS,
+  langLabel,
+  type ModelInfo,
+} from "../../data/models";
+import { Link } from "../../lib/router";
 import { Reveal } from "../ui/Reveal";
 import { SectionHead } from "../ui/SectionHead";
 
@@ -70,7 +79,7 @@ export function ModelAtlas() {
             index="03"
             latin="Model Atlas"
             title={"三十七个包，\n装下七十五种语言。"}
-            lead="按语系与书写系统打包的 INT4 量化模型，每个约 30–38 MiB。搜索语言、代码或名称，展开查看同一个模型包覆盖的全部语言与文字变体。"
+            lead="按语系与书写系统打包的 INT4 量化模型，每个约 30–38 MiB。搜索语言、代码或名称，展开查看覆盖的全部语言、HuggingFace 下载链接与模型清单版本。"
           />
         </Reveal>
 
@@ -91,8 +100,8 @@ export function ModelAtlas() {
           </div>
           <div className="atlas__stat atlas__stat--note">
             <span>
-              tinylid 语种识别另计 78
-              种；清单按下述浏览器演示可加载的语言组合列出，包含方言和文字变体。
+              清单版本 v{MODEL_STATS.manifestVersion} · 37 个语音模型之外另列 {MODEL_STATS.helpers}{" "}
+              个配套文件 · 模型文件由 HuggingFace 直链分发。
             </span>
           </div>
         </Reveal>
@@ -216,6 +225,21 @@ export function ModelAtlas() {
                               ? " 同一段音频可输出简体与繁体"
                               : ` 原始标注：${model.name}`}
                           </p>
+                          <div className="atlas__row-links">
+                            <a
+                              className="atlas__download"
+                              href={model.url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              下载 {model.file}.gz
+                              <span className="sr-only">（在新标签页打开 HuggingFace）</span>
+                            </a>
+                            <span className="atlas__version">
+                              models.json · 版本 v{model.version}
+                            </span>
+                            <span className="atlas__version">解压后加载 {model.file}</span>
+                          </div>
                         </div>
                       </div>
                     </li>
@@ -248,6 +272,49 @@ export function ModelAtlas() {
               </div>
             </>
           )}
+        </Reveal>
+
+        <Reveal className="atlas__helpers" delay={160}>
+          <div className="atlas__helpers-head">
+            <div>
+              <span className="eyebrow eyebrow--bare">MANIFEST / 配套文件</span>
+              <h3>三个非语言文件，和语音模型走同一套版本规则。</h3>
+            </div>
+            <a className="text-link" href={MODEL_MANIFEST_URL} target="_blank" rel="noreferrer">
+              读取 models.json
+              <span className="sr-only">（在新标签页打开 HuggingFace）</span>
+            </a>
+          </div>
+          <ul className="atlas__helper-list">
+            {MODEL_HELPERS.map((helper) => (
+              <li key={helper.key} className="atlas__helper">
+                <div className="atlas__helper-top">
+                  <span className="atlas__helper-name">{helper.name}</span>
+                  <span className={`atlas__helper-flag${helper.required ? " is-required" : ""}`}>
+                    {helper.required ? "必需" : "可选"}
+                  </span>
+                </div>
+                <p className="atlas__helper-role">{helper.role}</p>
+                <div className="atlas__helper-foot">
+                  <span>
+                    {helper.mb} · v{helper.version}
+                  </span>
+                  <a href={helper.url} target="_blank" rel="noreferrer">
+                    下载 {helper.file}
+                    <span className="sr-only">（在新标签页打开 HuggingFace）</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="atlas__helper-note">
+            清单条目包含 languages、model 直链与 version。version
+            是使用该文件所需的最低库版本：对每个语言代码取 version ≤ tinyasr_version()
+            的最高版本，并忽略更高版本。新清单可能重组语言包，所以按代码解析而不是按文件；客户端应缓存整份清单，每次启动重新解析，约每天或应用更新后再拉取。
+            <Link to="/docs/integration" className="text-link">
+              查看接入指南
+            </Link>
+          </p>
         </Reveal>
       </div>
     </section>

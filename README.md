@@ -2,6 +2,8 @@
 
 **tinyasr** 是一个轻量级语音识别库，也是一组量化 INT4 Zipformer 模型。它以很小的下载体积（每个模型约 30–38 MiB）为手机、桌面端与浏览器（WebAssembly）等每一台设备带来有竞争力的多语言语音识别准确率，覆盖 75 种语言。
 
+**集成到你的应用**：[INTEGRATION.md](INTEGRATION.md)
+
 **在线网页演示**：https://dkaraush.github.io/tinyasr/web/
 
 **HuggingFace**：https://huggingface.co/TelegramMessenger/TinyASR
@@ -9,6 +11,8 @@
 **完整基准**：https://dkaraush.github.io/tinyasr/benchmark.html
 
 <img src="benchmark.svg" width="1160">
+
+> 覆盖全部 75 种语言的基准，访问[完整基准](https://dkaraush.github.io/tinyasr/benchmark.html)，按你最感兴趣的语言查看这张图表。
 
 ### 特性
 

@@ -7,7 +7,9 @@
       "ru",
       "uk"
     ],
-    "mb": 33.4
+    "mb": 33.4,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-ru-uk.tzf.gz",
+    "version": 10
   },
   {
     "file": "en-es-it-pt.tzf",
@@ -17,7 +19,9 @@
       "it",
       "pt"
     ],
-    "mb": 32.2
+    "mb": 32.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-es-it-pt.tzf.gz",
+    "version": 10
   },
   {
     "file": "uz.tzf",
@@ -27,7 +31,9 @@
       "uz-Latin-Russian",
       "uz-Cyrl"
     ],
-    "mb": 34.2
+    "mb": 34.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/uz.tzf.gz",
+    "version": 10
   },
   {
     "file": "fa.tzf",
@@ -35,7 +41,9 @@
     "langs": [
       "fa"
     ],
-    "mb": 35.8
+    "mb": 35.8,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fa.tzf.gz",
+    "version": 10
   },
   {
     "file": "en-km.tzf",
@@ -43,7 +51,9 @@
     "langs": [
       "km"
     ],
-    "mb": 30.1
+    "mb": 30.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-km.tzf.gz",
+    "version": 10
   },
   {
     "file": "ar.tzf",
@@ -62,7 +72,9 @@
       "ar-YE",
       "ar-MR"
     ],
-    "mb": 31.3
+    "mb": 31.3,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz",
+    "version": 10
   },
   {
     "file": "id-ms.tzf",
@@ -71,7 +83,9 @@
       "id",
       "ms"
     ],
-    "mb": 31.3
+    "mb": 31.3,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/id-ms.tzf.gz",
+    "version": 10
   },
   {
     "file": "fr-de.tzf",
@@ -80,7 +94,9 @@
       "fr",
       "de"
     ],
-    "mb": 32.3
+    "mb": 32.3,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fr-de.tzf.gz",
+    "version": 10
   },
   {
     "file": "zh.tzf",
@@ -89,7 +105,9 @@
       "zh-Hans",
       "zh-Hant"
     ],
-    "mb": 37.2
+    "mb": 37.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/zh.tzf.gz",
+    "version": 10
   },
   {
     "file": "tr-az.tzf",
@@ -98,7 +116,9 @@
       "tr",
       "az"
     ],
-    "mb": 31.3
+    "mb": 31.3,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tr-az.tzf.gz",
+    "version": 10
   },
   {
     "file": "hi-mr-ur.tzf",
@@ -110,7 +130,9 @@
       "mr-Deva",
       "ur"
     ],
-    "mb": 31.8
+    "mb": 31.8,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hi-mr-ur.tzf.gz",
+    "version": 10
   },
   {
     "file": "pl-cs-sk.tzf",
@@ -120,7 +142,9 @@
       "cs",
       "sk"
     ],
-    "mb": 31.8
+    "mb": 31.8,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/pl-cs-sk.tzf.gz",
+    "version": 10
   },
   {
     "file": "bg-sr-hr-bs-sl-mk.tzf",
@@ -128,13 +152,15 @@
     "langs": [
       "bg",
       "sr",
-      "sr_latn",
+      "sr-Latn",
       "hr",
       "bs",
       "sl",
       "mk"
     ],
-    "mb": 35.8
+    "mb": 35.8,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bg-sr-hr-bs-sl-mk.tzf.gz",
+    "version": 10
   },
   {
     "file": "ko.tzf",
@@ -142,7 +168,9 @@
     "langs": [
       "ko"
     ],
-    "mb": 36
+    "mb": 36,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ko.tzf.gz",
+    "version": 10
   },
   {
     "file": "vi.tzf",
@@ -150,7 +178,9 @@
     "langs": [
       "vi"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/vi.tzf.gz",
+    "version": 10
   },
   {
     "file": "nl-sv-no-da-is-af.tzf",
@@ -164,7 +194,9 @@
       "is",
       "af"
     ],
-    "mb": 36.5
+    "mb": 36.5,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/nl-sv-no-da-is-af.tzf.gz",
+    "version": 10
   },
   {
     "file": "ja.tzf",
@@ -174,7 +206,9 @@
       "ja-Hira",
       "ja-Kana"
     ],
-    "mb": 37
+    "mb": 37,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ja.tzf.gz",
+    "version": 10
   },
   {
     "file": "he.tzf",
@@ -182,7 +216,9 @@
     "langs": [
       "he"
     ],
-    "mb": 36.1
+    "mb": 36.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/he.tzf.gz",
+    "version": 10
   },
   {
     "file": "kk-ky.tzf",
@@ -191,7 +227,9 @@
       "kk",
       "ky"
     ],
-    "mb": 36
+    "mb": 36,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/kk-ky.tzf.gz",
+    "version": 10
   },
   {
     "file": "th-lo.tzf",
@@ -200,7 +238,9 @@
       "th",
       "lo"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/th-lo.tzf.gz",
+    "version": 10
   },
   {
     "file": "my.tzf",
@@ -208,20 +248,23 @@
     "langs": [
       "my"
     ],
-    "mb": 34.2
+    "mb": 34.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/my.tzf.gz",
+    "version": 10
   },
   {
     "file": "gu-bn-pa-si-or-as.tzf",
     "name": "Gujarati, Bengali, Punjabi, Sinhala, Odia, Assamese",
     "langs": [
       "gu",
-      "bn",
       "pa",
       "si",
       "or",
       "as"
     ],
-    "mb": 36.5
+    "mb": 36.5,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/gu-bn-pa-si-or-as.tzf.gz",
+    "version": 10
   },
   {
     "file": "ta-te-kn-ml.tzf",
@@ -232,7 +275,9 @@
       "kn",
       "ml"
     ],
-    "mb": 37
+    "mb": 37,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ta-te-kn-ml.tzf.gz",
+    "version": 10
   },
   {
     "file": "hu-fi-et.tzf",
@@ -242,7 +287,9 @@
       "fi",
       "et"
     ],
-    "mb": 36.2
+    "mb": 36.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hu-fi-et.tzf.gz",
+    "version": 10
   },
   {
     "file": "ro-sq.tzf",
@@ -251,7 +298,9 @@
       "ro",
       "sq"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ro-sq.tzf.gz",
+    "version": 10
   },
   {
     "file": "el.tzf",
@@ -259,7 +308,9 @@
     "langs": [
       "el"
     ],
-    "mb": 34.2
+    "mb": 34.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/el.tzf.gz",
+    "version": 10
   },
   {
     "file": "ka-hy.tzf",
@@ -268,7 +319,9 @@
       "ka",
       "hy"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ka-hy.tzf.gz",
+    "version": 10
   },
   {
     "file": "yue.tzf",
@@ -276,7 +329,9 @@
     "langs": [
       "yue"
     ],
-    "mb": 37.9
+    "mb": 37.9,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/yue.tzf.gz",
+    "version": 10
   },
   {
     "file": "lt-lv.tzf",
@@ -285,7 +340,9 @@
       "lt",
       "lv"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/lt-lv.tzf.gz",
+    "version": 10
   },
   {
     "file": "ku.tzf",
@@ -294,7 +351,9 @@
       "ku-Kurmanji",
       "ku-Sorani"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ku.tzf.gz",
+    "version": 10
   },
   {
     "file": "tt-ba.tzf",
@@ -303,7 +362,9 @@
       "tt",
       "ba"
     ],
-    "mb": 36
+    "mb": 36,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tt-ba.tzf.gz",
+    "version": 10
   },
   {
     "file": "mn.tzf",
@@ -311,7 +372,9 @@
     "langs": [
       "mn"
     ],
-    "mb": 35
+    "mb": 35,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/mn.tzf.gz",
+    "version": 10
   },
   {
     "file": "tg.tzf",
@@ -319,7 +382,9 @@
     "langs": [
       "tg"
     ],
-    "mb": 35
+    "mb": 35,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tg.tzf.gz",
+    "version": 10
   },
   {
     "file": "tk.tzf",
@@ -327,7 +392,9 @@
     "langs": [
       "tk"
     ],
-    "mb": 35
+    "mb": 35,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tk.tzf.gz",
+    "version": 10
   },
   {
     "file": "am.tzf",
@@ -335,7 +402,9 @@
     "langs": [
       "am"
     ],
-    "mb": 35
+    "mb": 35,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/am.tzf.gz",
+    "version": 10
   },
   {
     "file": "be.tzf",
@@ -343,7 +412,9 @@
     "langs": [
       "be"
     ],
-    "mb": 35.1
+    "mb": 35.1,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/be.tzf.gz",
+    "version": 10
   },
   {
     "file": "bn.tzf",
@@ -351,6 +422,8 @@
     "langs": [
       "bn"
     ],
-    "mb": 34.2
+    "mb": 34.2,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bn.tzf.gz",
+    "version": 10
   }
 ]

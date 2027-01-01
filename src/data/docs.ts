@@ -88,12 +88,21 @@ export const DOCS: DocEntry[] = [
     eyebrow: "08 / Languages",
   },
   {
+    slug: "integration",
+    title: "应用接入指南",
+    nav: "接入指南",
+    description:
+      "从构建静态库到事件消费：models.json 版本规则、语言列表、候选检测与录音/实时识别全流程。",
+    section: "interface",
+    eyebrow: "09 / Integration",
+  },
+  {
     slug: "c-api",
     title: "C 接口",
     nav: "C 接口",
     description: "tinyasr.h 与 tinylid.h 的函数地图、内存约定、错误处理与线程模型。",
     section: "interface",
-    eyebrow: "09 / C API",
+    eyebrow: "10 / C API",
   },
   {
     slug: "wasm",
@@ -101,7 +110,7 @@ export const DOCS: DocEntry[] = [
     nav: "WebAssembly",
     description: "SIMD128 与 Relaxed SIMD 内核、Worker 集成、模型下载与 gzip 解压。",
     section: "interface",
-    eyebrow: "10 / WebAssembly",
+    eyebrow: "11 / WebAssembly",
   },
   {
     slug: "build",
@@ -109,15 +118,15 @@ export const DOCS: DocEntry[] = [
     nav: "构建与调优",
     description: "cargo 构建参数、c-api 特性、线程数与自定义并行池、移动端大核绑定。",
     section: "interface",
-    eyebrow: "11 / Build & Tune",
+    eyebrow: "12 / Build & Tune",
   },
   {
     slug: "benchmark",
     title: "性能与基准",
     nav: "性能与基准",
-    description: "端侧实时倍率、FLEURS 与 Common Voice 17 对比数据，以及如何正确阅读它们。",
+    description: "端到端实时倍率、73 种语言 209 项基准、25 套系统的对比数据与阅读方法。",
     section: "interface",
-    eyebrow: "12 / Performance",
+    eyebrow: "13 / Performance",
   },
   {
     slug: "license",
@@ -125,7 +134,7 @@ export const DOCS: DocEntry[] = [
     nav: "许可与致谢",
     description: "Apache-2.0、YODAS v3、Silero VAD、kotib.ai 与模型训练数据署名。",
     section: "reference",
-    eyebrow: "13 / License",
+    eyebrow: "14 / License",
   },
 ];
 

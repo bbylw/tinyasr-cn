@@ -1,6 +1,23 @@
 ## 准备模型文件
 
-先取得识别模型与 VAD 文件。模型文件以 gzip 压缩形式提供，运行前需要解压：
+模型不在库里，应用从 HuggingFace 的模型清单按需下载：
+
+**https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models.json**
+
+清单每条记录包含 `languages`、`model` 与 `version`：
+
+```json
+{ "languages": ["hi", "hi-Deva", "mr", "mr-Deva", "ur"], "model": "https://…/hi-mr-ur.tzf.gz", "version": 10 }
+```
+
+- `model` 是 gzip 压缩文件的直链，加载前需要先解压。
+- `version` 是使用该文件所需的最低 `tinyasr_version()`。对每个语言代码，取 `version` 不高于当前库版本的最高条目，并完全忽略更高版本；新版清单可能重组语言包，因此要按代码解析，而不是按文件解析。
+- 清单共 40 条：37 个语音模型（约 30–38 MiB），以及 `silero-vad`（约 2 MiB，始终需要）、`tinylid`（约 4 MiB，语种识别）与 `tinypar`（约 0.7 MiB，长文本分段，可选）三个配套模型。
+- 模型文件由 HuggingFace 分发；官方计划今后从代码树移除 `models/` 目录，避免克隆时拉取上 GB 的文件。
+
+缓存整份清单，每次启动都重新解析，这样升级库后无需重新拉取即可生效；约每天或应用更新后再拉取一次。完整的下载、缓存、解压与版本回退流程见[应用接入指南](/docs/integration)。
+
+以中文为例，下载后解压：
 
 ```sh
 gunzip -c zh.tzf.gz > zh.tzf
@@ -9,7 +26,7 @@ gunzip -c tinypar.tpar.gz > tinypar.tpar       # 可选：长文本自动分段
 gunzip -c tinylid.bin.gz > tinylid.bin        # 可选：语种识别
 ```
 
-`zh.tzf` 覆盖 `zh-Hans` 与 `zh-Hant`；其他模型包见[模型与格式](/docs/models)。`tinypar` 与 `tinylid` 都是可选件：不加载时依然可以完成转写与标点输出，只是没有自动分段或语种识别。
+`zh.tzf` 覆盖 `zh-Hans` 与 `zh-Hant`；其他模型包见[模型与格式](/docs/models)。`tinypar` 与 `tinylid` 都是可选件：不加载时依然可以完成转写与标点输出，只是没有自动分段或语种识别。`silero_vad.onnx` 则始终需要，与语音模型一起传入 `tinyasr_load_file`。
 
 ## 构建静态库
 

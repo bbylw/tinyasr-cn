@@ -45,8 +45,9 @@ tinyasr 是一套轻量级设备端语音识别库，以及一组 INT4 量化 Zi
 
 ## 从哪里开始
 
-1. 阅读[快速开始](/docs/quickstart)，构建静态库并完成第一段音频的转写。
-2. 查看[模型与格式](/docs/models)，弄清 `.tzf`、`.gz`、Silero VAD、`tinypar` 与 `tinylid.bin` 的关系。
-3. 需要实时字幕或语音输入，直接进入[流式会话](/docs/streaming)。
-4. 处理播客、会议录音等长文件，阅读[整段转写](/docs/files)。
-5. 想在网页里跑起来，查看 [WebAssembly](/docs/wasm) 并打开[浏览器实时演示](/demo/)。
+1. 按[应用接入指南](/docs/integration)完成应用侧接入：构建静态库、读取 `models.json` 清单、选择候选语言并消费识别事件。
+2. 阅读[快速开始](/docs/quickstart)，构建静态库并完成第一段音频的转写。
+3. 查看[模型与格式](/docs/models)，弄清 `.tzf`、`.gz`、Silero VAD、`tinypar` 与 `tinylid.bin` 的关系。
+4. 需要实时字幕或语音输入，直接进入[流式会话](/docs/streaming)。
+5. 处理播客、会议录音等长文件，阅读[整段转写](/docs/files)。
+6. 想在网页里跑起来，查看 [WebAssembly](/docs/wasm) 并打开[浏览器实时演示](/demo/)。

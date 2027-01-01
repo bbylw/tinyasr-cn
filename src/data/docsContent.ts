@@ -16,7 +16,7 @@ export type TocItem = { id: string; text: string; level: 2 | 3 };
 
 const LANG_ALIASES: Record<
   string,
-  "shell" | "c" | "cpp" | "rust" | "js" | "json" | "text" | "bash"
+  "shell" | "c" | "cpp" | "rust" | "js" | "json" | "text" | "bash" | "python"
 > = {
   sh: "shell",
   bash: "bash",
@@ -36,6 +36,8 @@ const LANG_ALIASES: Record<
   toml: "text",
   ini: "text",
   cmake: "text",
+  python: "python",
+  py: "python",
 };
 
 export function renderMarkdown(markdown: string): { html: string; toc: TocItem[] } {

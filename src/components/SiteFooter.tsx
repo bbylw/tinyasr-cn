@@ -5,6 +5,7 @@ import { DemoAnchor } from "./ui/Logo";
 const DOC_LINKS = [
   { to: "/docs/overview", label: "概览" },
   { to: "/docs/quickstart", label: "快速开始" },
+  { to: "/docs/integration", label: "接入指南" },
   { to: "/docs/models", label: "模型与格式" },
   { to: "/docs/c-api", label: "C 接口" },
   { to: "/docs/wasm", label: "WebAssembly" },
