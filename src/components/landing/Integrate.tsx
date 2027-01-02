@@ -83,7 +83,7 @@ const asr = x.tinyasr_alloc(bytes.length);
 new Uint8Array(x.memory.buffer).set(bytes, asr);
 
 const model = x.tinyasr_load(asr, bytes.length, vad, vadLen, err, 256);
-const session = x.tinyasr_session_new(model, "zh-Hans", x.tinyasr_clock(), 1, 0, err, 512);`,
+const session = x.tinyasr_session_new(model, "zh-Hans", x.tinyasr_clock(), 0, 0, err, 512);`,
     note: "SIMD128 与 Relaxed SIMD 两套内核；模型在 Worker 中按需下载、gzip 解压后加载。",
     doc: "/docs/wasm",
     docLabel: "阅读 WebAssembly 手册",
@@ -105,7 +105,7 @@ const STEPS = [
   {
     index: "02",
     title: "读取模型清单",
-    body: "从 HuggingFace 拉取 models.json，按语言代码选出不高于 tinyasr_version() 的最高版本；语音模型之外，silero-vad 必需，tinylid 与 tinypar 可选。",
+    body: "从 HuggingFace 拉取 models.json，按基础语言选出不高于 tinyasr_version() 的最高版本（同版本优先更多变体）；语音模型之外，silero-vad 必需，tinylid 与 tinypar 可选。",
   },
   {
     index: "03",

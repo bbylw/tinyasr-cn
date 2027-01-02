@@ -32,7 +32,7 @@ export function ClosingCta() {
                   进入浏览器演示
                 </DemoAnchor>
                 <span className="closing__note">
-                  首次使用需下载约 36 MB 中文模型 ·{" "}
+                  首次使用需下载约 37 MB 中文模型 ·{" "}
                   <span className="closing__note-keep">支持麦克风与文件</span>
                 </span>
               </div>
@@ -82,7 +82,7 @@ export function ClosingCta() {
                   </li>
                 </ul>
 
-                <p className="closing__console-foot">37 MODEL PACKS · 75 LANGUAGES · 0 GPU</p>
+                <p className="closing__console-foot">38 MODEL PACKS · 75 LANGUAGES · 0 GPU</p>
               </div>
             </div>
           </div>

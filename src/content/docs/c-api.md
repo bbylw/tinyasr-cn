@@ -19,12 +19,12 @@ cargo build --release --features c-api
 
 | 函数 | 说明 |
 | --- | --- |
-| `tinyasr_version()` | 返回库与模型文件的版本号，当前为 10 |
+| `tinyasr_version()` | 返回库与模型文件的版本号，当前为 11 |
 | `tinyasr_load(asr, asr_len, vad, vad_len, err, err_len)` | 从内存字节加载识别模型与 VAD（字节会被复制） |
 | `tinyasr_load_file(asr_path, vad_path, err, err_len)` | 从磁盘读取模型，逐个张量流式加载，不会同时持有文件缓冲与打包模型 |
-| `tinyasr_set_para(m, para, para_len, err, err_len)` | 加载 `tinypar` 段落模型，成功返回 1，失败返回 0；传 NULL 关闭分段 |
+| `tinyasr_set_para(m, para, para_len, err, err_len)` | 在模型加载后且没有存活会话或文件时加载 `tinypar` 段落模型，成功返回 1，失败返回 0（有存活会话或文件时也返回 0）；传 NULL 关闭分段 |
 | `tinyasr_set_para_file(m, para_path, err, err_len)` | 从磁盘加载 `tinypar` |
-| `tinyasr_free(m)` | 释放模型以及库内线程 |
+| `tinyasr_free(m)` | 释放调用方句柄与库内线程；仍存活的会话或文件会保持底层权重直到释放，但 `tinyasr_lang()` 返回的指针仅在 free 前有效 |
 | `tinyasr_chunk_ms(m)` | 模型建议的流式音频块大小（毫秒），NULL 返回 0 |
 | `tinyasr_lang_count(m)` / `tinyasr_lang(m, i)` | 模型声明的语言代码列表 |
 | `tinyasr_set_threads(m, n)` | 启用库内置的并行线程数 |
@@ -34,7 +34,7 @@ cargo build --release --features c-api
 
 | 函数 | 说明 |
 | --- | --- |
-| `tinyasr_session_new(m, lang, clock, beam, low_cpu, err, err_len)` | 创建会话；`lang` 必须且只能是单个语言代码 |
+| `tinyasr_session_new(m, lang, clock, beam, low_cpu, err, err_len)` | 创建会话；`lang` 必须且只能是单个语言代码；`beam` 默认 4，1 为贪心，设置上下文时也可用 2 |
 | `tinyasr_session_push(s, pcm, n)` | 推入 16 kHz 单声道 float32 PCM，返回事件 JSON 数组 |
 | `tinyasr_session_finish(s)` | 结束音频，返回最后的事件 JSON 数组 |
 | `tinyasr_session_lang(s)` | 返回会话实际使用的语言代码 |
@@ -45,7 +45,7 @@ cargo build --release --features c-api
 
 | 函数 | 说明 |
 | --- | --- |
-| `tinyasr_file_new(m, lang, beam, err, err_len)` | 创建文件转写对象 |
+| `tinyasr_file_new(m, lang, beam, err, err_len)` | 创建文件转写对象；`beam` 规则与会话相同 |
 | `tinyasr_file_set_context(f, title, desc, caption, score)` | 设置上下文词偏置 |
 | `tinyasr_file_push(f, pcm, n)` | 推入音频块 |
 | `tinyasr_file_finish(f)` | 标记音频结束 |
@@ -74,7 +74,7 @@ cargo build --release --features c-api
 | 指针 | NULL |
 | `tinyasr_chunk_ms` | 0 |
 | `tinyasr_file_progress` / `tinyasr_file_position` | -1 |
-| `tinylid_detect` / `tinylid_predict` / `tinylid_restrict` | -1 |
+| `tinylid_detect` / `tinylid_predict` / `tinylid_restrict` / `tinylid_speech` / `tinylid_log_mel` | -1 |
 | 返回 1/0 的加载函数 | 0 |
 
 这让失败的加载不需要单独分支：`tinyasr_load` 返回 NULL 后，后续调用自动变成空操作，直到你处理完 `err`。模型文件在加载时校验完整性与版本，损坏或版本不符只会返回 NULL 并给出原因，不会崩溃。
@@ -82,8 +82,8 @@ cargo build --release --features c-api
 ## 内存所有权
 
 - `tinyasr_load` 与 `tinylid_load` 会复制传入的字节，调用返回后可以释放原始缓冲区。
-- `tinyasr_load_file` 与 `tinyasr_set_para_file` 直接读磁盘，不会把压缩前的原始文件缓冲与打包模型同时留在内存里。
-- 模型对象可以被多个会话与文件对象共享；先释放所有会话与文件，再调用 `tinyasr_free`。
+- `tinyasr_load_file` 与 `tinyasr_set_para_file` 直接读磁盘，不会把压缩前的原始文件缓冲与打包模型同时留在内存里；`tinyasr_set_para` 需要在没有存活会话或文件时调用。
+- 模型对象可以被多个会话与文件对象共享；建议先释放所有会话与文件，再调用 `tinyasr_free`。如果仍有存活的会话或文件，底层权重会保持到它们释放为止，但 `tinyasr_lang()` 返回的指针只在 `tinyasr_free` 之前有效。
 - 单个会话、文件对象不是线程安全的，不要跨线程同时调用同一个对象。不同线程可以各自持有会话，共用同一份模型。
 
 ## 多线程与并行池

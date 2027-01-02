@@ -1,6 +1,6 @@
 ## 四个 WebAssembly 构建
 
-浏览器演示把 tinyasr 编译为 `wasm32-unknown-unknown`，每个文件约 0.9 MB，同时包含识别与 `tinylid`。构建脚本位于 `web/build.sh`，产出两对文件：
+浏览器演示把 tinyasr 编译为 `wasm32-unknown-unknown`，每个文件约 1.1 MB（约 1.08–1.15 MB），同时包含识别与 `tinylid`。构建脚本位于 `web/build.sh`，产出两对文件：
 
 | 文件 | 目标特性 | 线程模型 | 适用环境 |
 | --- | --- | --- | --- |
@@ -90,8 +90,8 @@ const eventsPtr = exports.tinyasr_session_push(session, pcmPtr, pcmLen);
 const events = JSON.parse(readUtf8(eventsPtr));
 ```
 
-- 演示页使用 `BEAM = 1`（贪心）：在 wasm 中 `beam = 4` 约慢 20%，实时场景的跟手程度更重要；
-- 原生端默认的 `beam = 4` 仍然可用，适合对最终稿要求更高的文件转写；
+- 演示页使用库默认的 `beam = 4`（`BEAM = 0`）：新版把旧版的贪心设置改回默认值，准确率更高；
+- 极端资源受限或需要最低延迟时可以显式设为 `BEAM = 1`（贪心）；原生端默认同样为 `beam = 4`；
 - 实时输入同时支持麦克风与上传音频文件；文件模式使用 `tinyasr_file_*` 接口，并用 `tinyasr_file_progress` 驱动进度条；
 - 一次识别只接受一个语言代码，不提供自动猜测。页面通过独立的 `tinylid` Worker 识别语种，自动模式会把推断出的语言映射到对应的模型包。
 
@@ -117,7 +117,7 @@ Cross-Origin-Embedder-Policy: require-corp
 
 - 页面地址：[实时演示](/demo/)；
 - 支持麦克风实时转写与上传音频文件转写；
-- 模型按需从官方地址下载，中文模型约 36 MB；
+- 模型按需从官方地址下载，中文模型约 37 MB（35.5 MiB）；
 - 可选开启长文本分段与语种识别。
 
 首次加载需要下载 wasm、VAD 与所选模型，之后浏览器会利用缓存减少等待。

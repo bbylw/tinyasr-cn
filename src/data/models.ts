@@ -23,7 +23,8 @@ type RawModel = {
 };
 
 const META: Record<string, { zhName: string; region: ModelRegion }> = {
-  "en-ru-uk.tzf": { zhName: "英语 · 俄语 · 乌克兰语", region: "欧洲" },
+  "en.tzf": { zhName: "英语（美 / 加 / 英 / 澳口音）", region: "欧洲" },
+  "en-ru-uk.tzf": { zhName: "俄语 · 乌克兰语", region: "欧洲" },
   "en-es-it-pt.tzf": { zhName: "西班牙语 · 意大利语 · 葡萄牙语", region: "欧洲" },
   "uz.tzf": { zhName: "乌兹别克语（拉丁 / 西里尔）", region: "中东·中亚" },
   "fa.tzf": { zhName: "波斯语", region: "中东·中亚" },
@@ -73,6 +74,10 @@ const META: Record<string, { zhName: string; region: ModelRegion }> = {
 
 export const LANG_LABELS: Record<string, string> = {
   en: "英语",
+  "en-US": "英语（美国）",
+  "en-CA": "英语（加拿大）",
+  "en-GB": "英语（英国）",
+  "en-AU": "英语（澳大利亚）",
   ru: "俄语",
   uk: "乌克兰语",
   es: "西班牙语",
@@ -187,7 +192,7 @@ export const REGIONS: Array<"全部" | ModelRegion> = [
 export const MODEL_MANIFEST_URL =
   "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models.json";
 
-export const MODEL_MANIFEST_VERSION = 10;
+export const MODEL_MANIFEST_VERSION = 11;
 
 export type HelperModel = {
   key: string;

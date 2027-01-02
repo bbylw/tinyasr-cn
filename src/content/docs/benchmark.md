@@ -30,7 +30,7 @@ tinyasr 的核心指标是“实时倍速”：处理一段音频所花的时间
 | `tinylid` 语种模型 | 约 4 MiB（可选） |
 | `tinypar` 段落模型 | 约 0.7 MiB（可选） |
 
-模型清单 `models.json` 共 40 条：37 个语音模型与 3 个配套模型，全部由 HuggingFace 直链分发。作为对照，主流云端语音识别服务通常需要把整段录音上传到服务器；tinyasr 把模型直接放到设备上，同一时间只需要一份约 30–38 MiB 的语音模型。
+模型清单 `models.json` 共 41 条：38 个语音模型与 3 个配套模型，全部由 HuggingFace 直链分发。作为对照，主流云端语音识别服务通常需要把整段录音上传到服务器；tinyasr 把模型直接放到设备上，同一时间只需要一份约 30–38 MiB 的语音模型。
 
 ## 完整基准：73 种语言，209 项，25 套系统
 
@@ -48,7 +48,7 @@ tinyasr 的核心指标是“实时倍速”：处理一段音频所花的时间
 | VoxPopuli | 16 项 |
 | MLS | 7 项 |
 | IndicVoices | 5 项 |
-| 其余数据集 | 25 个数据集各 1 项（AISHELL-1、WenetSpeech Meet、JSUT、ReazonSpeech、VIVOS、LibriSpeech other、GOLOS crowd、RuLibriSpeech、AMI IHM、GramVaani、Kathbath、Casablanca EG、MGB-2、SADA22、LSVSC、Zeroth-Korean、Thai TVSpeech、BDDC、NCHLT、FT Speech、NPSC Bokmål、Samrómur、AsoSoft、Hebrew KAN、SASpeech） |
+| 其余数据集 | 25 个数据集各 1 项（AISHELL-1、WenetSpeech Meet、JSUT、ReazonSpeech、VIVOS、LibriSpeech (other)、GOLOS (crowd)、RuLibriSpeech、AMI (IHM)、GramVaani、Kathbath、Casablanca (EG)、MGB-2、SADA22、LSVSC、Zeroth-Korean、Thai TVSpeech、BDDC、NCHLT、FT Speech、NPSC (Bokmål)、Samrómur、AsoSoft、Hebrew KAN、SASpeech） |
 
 数据集中既有 FLEURS、Common Voice 27 这样的较新多语言集合，也有 AISHELL-1、WenetSpeech Meet、JSUT、ReazonSpeech、VIVOS、RuLibriSpeech、MGB-2 等针对单一语言的高质量测试集，用来补足长尾语言和真实场景。
 
@@ -58,35 +58,35 @@ tinyasr 的核心指标是“实时倍速”：处理一段音频所花的时间
 
 | 系统 | 分组 | 体积 / 参数 | 平均 WER / CER（%） | 评测项数 |
 | --- | --- | --- | --- | ---: |
-| tinyasr | 端侧 | ~34 MB · ~60M | 12.31 / 5.37 | 209 |
-| Google ML Kit | 端侧 | ~50 MB · ? | 16.51 / 9.65 | 80 |
-| Apple Speech | 端侧 | ~182 MB · ? | 29.48 / 10.76 | 70 |
-| Apple Dictation | 端侧 | ~540 MB · ? | 17.42 / 10.16 | 114 |
-| Moonshine | 端侧 | ~120 MB · 27-61M | 18.18 / 11.63 | 31 |
-| Whisper Tiny | 端侧 | 78 MB · 39M | 100.36 / 57.70 | 197 |
-| Whisper Base | 端侧 | 148 MB · 74M | 81.21 / 46.84 | 197 |
-| Whisper Small | 端侧 | 488 MB · 244M | 60.24 / 35.23 | 197 |
-| OWSM v4 Base | 端侧 | 408 MB · 102M | 70.06 / 31.69 | 206 |
-| Whisper Large v3 | 开源 | 3.1 GB · 1.55B | 33.82 / 19.51 | 197 |
-| Whisper Turbo | 开源 | 1.6 GB · 809M | 41.77 / 26.73 | 197 |
-| Cohere 2 | 开源 | 4.0 GB · 2.0B | 5.95 / 3.44 | 60 |
-| Cohere 2 Nano | 开源 | 900 MB · 450M | 8.05 / 4.66 | 60 |
-| Parakeet v3 | 开源 | 1.2 GB · 600M | 12.62 / 4.76 | 82 |
-| omniASR 7B | 开源 | 29.1 GB · 7.0B | 14.31 / 5.66 | 209 |
-| omniASR 300M | 开源 | 600 MB · 300M | 34.49 / 14.07 | 209 |
-| Qwen3-ASR 1.7B | 开源 | 3.5 GB · 1.7B | 14.09 / 6.20 | 105 |
-| Qwen3-ASR 0.6B | 开源 | 1.2 GB · 600M | 22.10 / 9.55 | 105 |
-| GigaAM v2 | 开源 | 1.5 GB · 776M | 5.46 / 2.17 | 66 |
-| OWSM v4 Small | 开源 | 1.5 GB · 370M | 54.75 / 23.79 | 206 |
-| OWSM v4 Medium | 开源 | 3.9 GB · 1.02B | 47.44 / 21.91 | 206 |
-| SenseVoice | 开源 | 470 MB · 234M | 10.63 / 8.83 | 20 |
-| Google Chirp 3 | 云端 | API · Cloud | 11.91 / 6.30 | 193 |
-| MAI Transcribe 2.5 | 云端 | API · Cloud | 8.24 / 3.51 | 184 |
-| Voxtral Small 3 | 云端 | API · Cloud | 30.46 / 20.09 | 209 |
+| tinyasr | 端侧 | ~34 MB · ~60M | 12.10 / 5.25 | 209 |
+| Google ML Kit | 端侧 | ~50 MB · ? | 16.35 / 9.60 | 80 |
+| Apple Speech | 端侧 | ~182 MB · ? | 29.36 / 10.71 | 70 |
+| Apple Dictation | 端侧 | ~540 MB · ? | 17.27 / 10.10 | 114 |
+| Moonshine | 端侧 | ~120 MB · 27-61M | 17.96 / 11.53 | 31 |
+| Whisper Tiny | 端侧 | 78 MB · 39M | 85.08 / 46.16 | 197 |
+| Whisper Base | 端侧 | 148 MB · 74M | 68.50 / 37.31 | 197 |
+| Whisper Small | 端侧 | 488 MB · 244M | 49.65 / 28.07 | 197 |
+| OWSM v4 Base | 端侧 | 408 MB · 102M | 69.51 / 31.40 | 206 |
+| Whisper Large v3 | 开源 | 3.1 GB · 1.55B | 31.91 / 17.26 | 197 |
+| Whisper Turbo | 开源 | 1.6 GB · 809M | 35.24 / 20.98 | 197 |
+| Cohere 2 | 开源 | 4.0 GB · 2.0B | 5.81 / 3.37 | 60 |
+| Cohere 2 Nano | 开源 | 900 MB · 450M | 7.90 / 4.60 | 60 |
+| Parakeet v3 | 开源 | 1.2 GB · 600M | 12.56 / 4.74 | 82 |
+| omniASR 7B | 开源 | 29.1 GB · 7.0B | 14.19 / 5.59 | 209 |
+| omniASR 300M | 开源 | 600 MB · 300M | 34.43 / 14.04 | 209 |
+| Qwen3-ASR 1.7B | 开源 | 3.5 GB · 1.7B | 13.97 / 6.16 | 105 |
+| Qwen3-ASR 0.6B | 开源 | 1.2 GB · 600M | 22.00 / 9.52 | 105 |
+| GigaAM v2 | 开源 | 1.5 GB · 776M | 5.40 / 2.15 | 66 |
+| OWSM v4 Small | 开源 | 1.5 GB · 370M | 54.51 / 23.66 | 206 |
+| OWSM v4 Medium | 开源 | 3.9 GB · 1.02B | 47.09 / 21.71 | 206 |
+| SenseVoice | 开源 | 470 MB · 234M | 10.39 / 8.77 | 20 |
+| Google Chirp 3 | 云端 | API · Cloud | 11.74 / 6.23 | 193 |
+| MAI Transcribe 2.5 | 云端 | API · Cloud | 8.09 / 3.44 | 184 |
+| Voxtral Small 3 | 云端 | API · Cloud | 30.35 / 20.04 | 209 |
 
 `?` 表示官方未给出参数量；`API · Cloud` 表示云端调用，没有本地下载体积。
 
-tinyasr 在全部 209 项上的平均值为 **12.31 / 5.37**。把它与同项端侧竞品逐项比较（按主指标，数值更低者胜）：在 209 项中有 **161 项**低于所有同项端侧竞品，48 项高于最佳端侧竞品。分系统看共享评测项：对 Google ML Kit 有 74 项更低、6 项更高（共 80 项共享）；对 Apple Dictation 有 108 项更低、6 项更高（共 114 项）；对 Apple Speech 则几乎打平，35 项更低、35 项更高（共 70 项）；对 Whisper Tiny 的 197 项共享评测全部更低。开源与云端系统在覆盖到的语言上通常更强，但体积与部署条件完全不同：Cohere 2 为 4.0 GB、omniASR 7B 为 29.1 GB、MAI Transcribe 2.5 需要调用云端 API，而 tinyasr 每个语言包约 34 MB。
+tinyasr 在全部 209 项上的平均值为 **12.10 / 5.25**。把它与同项端侧竞品逐项比较（按主指标，数值更低者胜）：在 209 项中有 **164 项**低于所有同项端侧竞品，45 项高于最佳端侧竞品。分系统看共享评测项：对 Google ML Kit 有 74 项更低、6 项更高（共 80 项共享）；对 Apple Dictation 有 108 项更低、6 项更高（共 114 项）；对 Apple Speech 则略占上风，37 项更低、33 项更高（共 70 项）；对 Whisper Tiny 的 197 项共享评测全部更低。开源与云端系统在覆盖到的语言上通常更强，但体积与部署条件完全不同：Cohere 2 为 4.0 GB、omniASR 7B 为 29.1 GB、MAI Transcribe 2.5 需要调用云端 API，而 tinyasr 每个语言包约 34 MB。
 
 ### 中文与粤语
 
@@ -103,8 +103,8 @@ tinyasr 在全部 209 项上的平均值为 **12.31 / 5.37**。把它与同项�
 
 - **端侧范围内领先明显。** 对 Google ML Kit 的 5 项中文测试，tinyasr 均大幅更低（例如 Common Voice 17 为 13.11 对 25.99，WenetSpeech Meet 为 13.75 对 43.42）；对 Apple Dictation 也在全部 5 项上更低。
 - **与 Apple Speech 非常接近。** 5 项中文测试中 Apple Speech 均略低 0.63 至 3.34 个百分点（例如 FLEURS 9.2 对 9.97，AISHELL-1 4.6 对 5.57）；但在粤语 Common Voice 17 上，tinyasr 以 6.80 优于 Apple Speech 的 9.46。
-- **开源与云端前沿模型仍更强。** MAI Transcribe 2.5 在 6 项中取得最低值（4.78 至 6.10），AISHELL-1 的最佳成绩来自 Qwen3-ASR 1.7B 的 2.26。它们的代价是云端调用或 GB 级下载体积。
-- **对 Whisper 系列优势稳定。** 除中文 FLEURS 上 Whisper Large v3 为 8.05 略低于 tinyasr 的 9.97 外，其余 4 项中文与 2 项粤语测试 tinyasr 都更低；粤语 Common Voice 17 上 Whisper Large v3 为 44.90，tinyasr 为 6.80。
+- **开源与云端前沿模型仍更强。** MAI Transcribe 2.5 在 5 项中取得最低值（4.78 至 6.10）；AISHELL-1 与粤语 Common Voice 17 的最佳成绩来自 Qwen3-ASR 1.7B，分别为 2.26 与 5.20。它们的代价是云端调用或 GB 级下载体积。
+- **对 Whisper 系列优势稳定。** 除中文 FLEURS（Whisper Large v3 为 7.88）与中文 Common Voice 17（12.50 对 13.11）外，其余 3 项中文与 2 项粤语测试 tinyasr 都更低；粤语 Common Voice 17 上 Whisper Large v3 为 28.79，tinyasr 为 6.80。
 
 ### 其他代表性语言的 tinyasr 读数
 
@@ -112,7 +112,7 @@ tinyasr 在全部 209 项上的平均值为 **12.31 / 5.37**。把它与同项�
 
 | 语言 | 代码 | FLEURS | Common Voice 17 | Common Voice 27 |
 | --- | --- | --- | --- | --- |
-| 英语 | `en` | 7.8 / 3.4 | 13.5 / 6.6 | 16.5 / 8.6 |
+| 英语 | `en` | 5.8 / 2.4 | 9.9 / 5.1 | 11.6 / 6.1 |
 | 俄语 | `ru` | 5.1 / 1.4 | 7.6 / 2.1 | 6.2 / 1.4 |
 | 印地语 | `hi` | 10.4 / 3.9 | 10.8 / 4.1 | — |
 | 法语 | `fr` | 8.8 / 3.0 | 13.6 / 5.0 | — |
@@ -122,7 +122,7 @@ tinyasr 在全部 209 项上的平均值为 **12.31 / 5.37**。把它与同项�
 | 韩语 | `ko` | 5.5 | 5.1 | — |
 | 阿拉伯语 | `ar` | 5.0 / 2.0 | 6.2 / 1.8 | — |
 | 越南语 | `vi` | 6.8 / 4.0 | 6.2 / 2.9 | 7.0 / 3.4 |
-| 乌克兰语 | `uk` | 6.5 / 1.8 | 8.6 / 2.0 | 9.2 / 2.1 |
+| 乌克兰语 | `uk` | 6.5 / 1.8 | 8.6 / 2.0 | 9.1 / 2.1 |
 从这些读数可以看到，tinyasr 在俄语、德语、西班牙语、韩语、阿拉伯语与印尼语等语言上把 FLEURS 的 WER 控制在 5 至 9 附近；英语、法语和日语在 Common Voice 的域外口音与噪声条件下明显更难。不同数据集之间不可直接比较：Common Voice 27 是比 17 更新、更难的版本，同一模型常出现 1 至 4 个百分点的回落属于正常现象。
 
 ### 怎样理解这些数字

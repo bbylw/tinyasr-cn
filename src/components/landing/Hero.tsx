@@ -32,6 +32,16 @@ export function Hero() {
             Thirty megabytes. Seventy-five languages. <em>Zero cloud.</em>
           </p>
 
+          <p className="hero__update">
+            <span className="hero__update-tag">2027.01</span>
+            <span>
+              英语专用模型 <code>en.tzf</code>：33.7 MiB，错误率下降约 25%。
+            </span>
+            <Link to="/docs/languages" className="hero__update-link">
+              查看语言与口音
+            </Link>
+          </p>
+
           <p className="hero__lead">
             tinyasr 把一套零依赖 Rust 内核与 INT4 量化 Zipformer 模型，放进手机、桌面和浏览器。
             开口即流式转写，停顿处重写整句，标点、大小写与词级时间戳一并交付。

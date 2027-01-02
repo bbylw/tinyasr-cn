@@ -41,30 +41,40 @@ cargo build --release --features c-api --target aarch64-linux-android
 
 ### 版本规则
 
-> 对**每个语言代码**，选择 `version` **不高于 `tinyasr_version()`** 的条目中版本最高的一个。更高版本完全忽略：既不展示，也不下载或加载。
+> 对**每个基础语言**（第一个 `-` 或 `_` 之前的部分，忽略大小写），选择 `version` **不高于 `tinyasr_version()`** 的条目中版本最高的一个。如果同一版本有两个条目覆盖同一个基础语言，选择列出该基础语言**更多变体**的那一个，并忽略其它模型里的裸基础代码（例如 `uz-Latn, uz-Latin-Russian, uz-Cyrl` 胜过裸 `uz`，`en-US, en-CA, en-GB, en-AU` 胜过裸 `en`）。更高版本的条目完全忽略：不展示，也不下载或加载。
 
-要按语言代码解析，而不是按文件解析，因为新版本可能重新组合语言包：
+要按基础语言解析，而不是按文件解析，因为新版本可能把某种语言从语言包中拆出来，或把裸代码扩展为地区 / 文字变体：
 
 ```python
+HELPERS = {"tinylid", "tinypar", "silero-vad"}
+
+def base_key(code):
+    c = code.replace("_", "-").lower()
+    return c if c in HELPERS else c.split("-", 1)[0]
+
 def resolve(entries, lib_version):        # lib_version = tinyasr_version()
-    best = {}                             # code -> entry，按文件中的顺序
+    win = {}                              # 基础语言 -> (版本, 变体数, 代码列表, 条目)
     for e in entries:
         if e["version"] > lib_version:
             continue
+        by_base = {}
         for code in e["languages"]:
-            if code not in best or e["version"] > best[code]["version"]:
-                best[code] = e            # 版本相同时，先出现的条目优先
-    return best
+            by_base.setdefault(base_key(code), []).append(code)
+        for b, codes in by_base.items():
+            rank = (e["version"], len(codes))
+            if b not in win or rank > (win[b][0], win[b][1]):
+                win[b] = (e["version"], len(codes), codes, e)   # 并列时先出现的条目优先
+    return {code: e for _, _, codes, e in win.values() for code in codes}
 ```
 
-示例：`en`、`ru`、`uk` 都在 v10，而新增的 `uk` 模型标为 v11。
+示例：`en, ru, uk` 位于版本 10，随后新增了专用的 `en-US, en-CA, en-GB, en-AU` 模型，版本为 11。
 
-| 应用的库版本 | `en`、`ru` | `uk` |
+| 应用的库版本 | `ru`、`uk` | 英语 |
 | --- | --- | --- |
-| 10 | v10 文件 | v10 文件 |
-| 11 | v10 文件 | v11 文件 |
+| 10 | v10 `en-ru-uk` | `en` 使用 v10 `en-ru-uk` |
+| 11 | v10 `en-ru-uk` | `en-US, en-CA, en-GB, en-AU` 使用 v11 `en`（忽略 v10 中的裸 `en`） |
 
-配套模型遵循同一规则。比较语言代码时忽略大小写，并把 `_` 视为 `-`（库对 `sr-Latn` 报告的是 `sr_latn`）。
+配套模型遵循同一规则（按名称精确匹配）。比较代码时忽略大小写，并把 `_` 视为 `-`（库对 `sr-Latn` 报告的是 `sr_latn`）。
 
 ### 下载与更新
 

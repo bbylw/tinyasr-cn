@@ -1,5 +1,18 @@
 [
   {
+    "file": "en.tzf",
+    "name": "English (US, CA, GB, AU)",
+    "langs": [
+      "en-US",
+      "en-CA",
+      "en-GB",
+      "en-AU"
+    ],
+    "mb": 33.7,
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en.tzf.gz",
+    "version": 11
+  },
+  {
     "file": "en-ru-uk.tzf",
     "name": "English, Russian, Ukrainian",
     "langs": [

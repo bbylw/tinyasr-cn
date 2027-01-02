@@ -90,7 +90,7 @@ function FilePanel() {
     <div className="console__visual">
       <div className="console__file" role="img" aria-label="文件转写分块示意">
         <div className="console__file-top">
-          <span>meeting-2026-12-31.wav</span>
+          <span>meeting-2027-01-02.wav</span>
           <span className="console__file-status">second pass · 72%</span>
         </div>
         <div className="console__chunks" aria-hidden="true">
@@ -179,7 +179,7 @@ function ContextPanel() {
           </div>
         </dl>
         <div className="console__terms">
-          <span className="console__terms-label">词偏置 · score 1.5</span>
+          <span className="console__terms-label">词偏置 · score 1.3</span>
           <div className="console__term-list">
             {preset.terms.map((term) => (
               <span key={term} className="console__term">
@@ -190,7 +190,7 @@ function ContextPanel() {
         </div>
       </div>
       <div className="console__snippet">
-        <code>tinyasr_session_set_context(s, title, description, caption, 1.5);</code>
+        <code>tinyasr_session_set_context(s, title, description, caption, 1.3);</code>
         <span>为术语、人名与专业名词提高解码概率</span>
       </div>
     </div>
@@ -215,8 +215,8 @@ const PANEL_COPY: Record<ChannelId, { title: string; body: string; chips: string
   },
   context: {
     title: "给模型一页术语表，它会更懂行。",
-    body: "通过 title、description 与 caption 三栏上下文，为专有名词、人名与行业术语加词偏置，默认分数 1.5。不用重训模型，也能让冷门词更常被听对。",
-    chips: ["title / description / caption", "默认 score 1.5", "无需重训", "会话与文件模式均支持"],
+    body: "通过 title、description 与 caption 三栏上下文，为专有名词、人名与行业术语加词偏置，默认分数 1.3。不用重训模型，也能让冷门词更常被听对。",
+    chips: ["title / description / caption", "默认 score 1.3", "无需重训", "会话与文件模式均支持"],
   },
 };
 

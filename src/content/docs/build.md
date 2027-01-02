@@ -69,6 +69,7 @@ INT4 权重以打包格式存储，矩阵乘在支持的平台上直接使用整
 
 - Apple Silicon 上使用默认的 `aarch64-apple-darwin` 目标即可获得 NEON 与 `dotprod`、`i8mm` 的运行时检测；
 - Android 建议按 ABI 构建（`arm64-v8a`、`x86_64`），由运行时检测 CPU 特性；
+- 32 位 ARMv7 内核使用 NEON，而 Rust 的 `armv7` 目标默认关闭它：tinyasr 的 `.cargo/config.toml` 已为项目内构建开启；独立 crate 依赖 tinyasr 时需要做同样的配置，或在构建时设置 `RUSTFLAGS="-C target-feature=+neon"`；
 - 如果确定部署设备的 CPU 支持，也可以使用 `-C target-cpu=native` 编译，但产物不具备跨设备可移植性。
 
 ## 线程与并行池
@@ -99,7 +100,7 @@ INT4 权重以打包格式存储，矩阵乘在支持的平台上直接使用整
 
 - 每个模型文件声明自己的语言列表，启动后可用 `tinyasr_lang_count` 与 `tinyasr_lang` 查询；
 - 语言代码大小写不敏感；
-- 同时支持多种格式：TZF7、TZF6、TZF5、TZF4、TZF3 以及版本 2 的 TZF1 / TZF2；
+- 同时支持多种格式：TZF8、TZF7、TZF6、TZF5、TZF4、TZF3 以及版本 2 的 TZF1 / TZF2；其中 TZF8 可内嵌可选的 `.tpnc` 标点与大小写模型，并在 `tinypar` 之前自动应用；
 - 不同格式的书写规则（逐字计时、句末标点、首 token 块归属、方言解码器）在加载时自动生效；
 - 一次识别只接受一个语言代码；需要自动判断语言时使用 `tinylid`。
 
@@ -118,6 +119,6 @@ cargo build --release --features c-api
 ## 裁剪与部署建议
 
 - 只需要文件转写时，可以完全不加载 `tinypar` 与 `tinylid`，减少模型下载体积；
-- 只需要单一语言时，只分发对应的 `.tzf.gz`，无需打包全部 37 个模型包；
+- 只需要单一语言时，只分发对应的 `.tzf.gz`，无需打包全部 38 个模型包；
 - 移动端建议把模型文件放在应用私有目录，首次启动时解压一次并复用；
 - 桌面与浏览器端按需下载模型包，避免首屏加载 1 GB 以上的全量模型。

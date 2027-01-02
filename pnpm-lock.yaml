@@ -189,8 +189,8 @@ importers:
         specifier: 6.0.1
         version: 6.0.1
       '@fontsource-variable/jetbrains-mono':
-        specifier: 6.0.2
-        version: 6.0.2
+        specifier: 6.0.3
+        version: 6.0.3
       '@fontsource/instrument-serif':
         specifier: 6.0.1
         version: 6.0.1
@@ -246,8 +246,8 @@ packages:
   '@fontsource-variable/instrument-sans@6.0.1':
     resolution: {integrity: sha512-ocgEPLQhB7DOhRef2dcpiYK53HbBRkQHb7FAEpQFsJYyzqiFUzeKQoynfO0wMUUlgY9iRV3blS8AzhKXQWXacA==}
 
-  '@fontsource-variable/jetbrains-mono@6.0.2':
-    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
+  '@fontsource-variable/jetbrains-mono@6.0.3':
+    resolution: {integrity: sha512-XZiuWH+HXF2s0GmKXoNvMbKD7bMDPa027GpRsRdb6oly4OrgXtQ8lx0D0vXd8JGXi6jEZwIUTDYZsYE142bIkQ==}
 
   '@fontsource/instrument-serif@6.0.1':
     resolution: {integrity: sha512-cOXtS8K2nRXzTGoC5HCwDumAmkHs5jNpnuTx438hl/kAT02CV9JEc4TOq2iw20uMM/Td6SY8QbCjSbzbvSB0Rw==}
@@ -1478,7 +1478,7 @@ snapshots:
 
   '@fontsource-variable/instrument-sans@6.0.1': {}
 
-  '@fontsource-variable/jetbrains-mono@6.0.2': {}
+  '@fontsource-variable/jetbrains-mono@6.0.3': {}
 
   '@fontsource/instrument-serif@6.0.1': {}
 

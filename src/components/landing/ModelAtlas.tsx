@@ -78,7 +78,7 @@ export function ModelAtlas() {
             id="models-title"
             index="03"
             latin="Model Atlas"
-            title={"三十七个包，\n装下七十五种语言。"}
+            title={"三十八个包，\n装下七十五种语言。"}
             lead="按语系与书写系统打包的 INT4 量化模型，每个约 30–38 MiB。搜索语言、代码或名称，展开查看覆盖的全部语言、HuggingFace 下载链接与模型清单版本。"
           />
         </Reveal>
@@ -100,7 +100,7 @@ export function ModelAtlas() {
           </div>
           <div className="atlas__stat atlas__stat--note">
             <span>
-              清单版本 v{MODEL_STATS.manifestVersion} · 37 个语音模型之外另列 {MODEL_STATS.helpers}{" "}
+              清单版本 v{MODEL_STATS.manifestVersion} · {MODEL_STATS.bundles} 个语音模型之外另列 {MODEL_STATS.helpers}{" "}
               个配套文件 · 模型文件由 HuggingFace 直链分发。
             </span>
           </div>
@@ -197,7 +197,7 @@ export function ModelAtlas() {
                           <span className="atlas__row-name">{model.zhName}</span>
                           <span className="atlas__row-file">
                             {model.file}
-                            {model.file === "zh.tzf" ? <em>中文优先</em> : null}
+                            {model.file === "zh.tzf" ? <em>中文优先</em> : model.file === "en.tzf" ? <em>v11 新增</em> : null}
                           </span>
                         </span>
                         <span className="atlas__row-region">{model.region}</span>
@@ -223,7 +223,11 @@ export function ModelAtlas() {
                             覆盖 {model.langs.length} 个语言 / 文字代码 · INT4 量化 ·
                             {model.file === "zh.tzf"
                               ? " 同一段音频可输出简体与繁体"
-                              : ` 原始标注：${model.name}`}
+                              : model.file === "en.tzf"
+                                ? " 2027 年 1 月新增，错误率下降约 25%"
+                                : model.file === "en-ru-uk.tzf"
+                                  ? " 清单保留 en 代码，英文优先使用 en.tzf"
+                                  : ` 原始标注：${model.name}`}
                           </p>
                           <div className="atlas__row-links">
                             <a
@@ -309,8 +313,8 @@ export function ModelAtlas() {
           </ul>
           <p className="atlas__helper-note">
             清单条目包含 languages、model 直链与 version。version
-            是使用该文件所需的最低库版本：对每个语言代码取 version ≤ tinyasr_version()
-            的最高版本，并忽略更高版本。新清单可能重组语言包，所以按代码解析而不是按文件；客户端应缓存整份清单，每次启动重新解析，约每天或应用更新后再拉取。
+            是使用该文件所需的最低库版本：对每个基础语言取 version ≤ tinyasr_version()
+            的最高版本，同一版本优先列出更多变体的条目，并忽略其它模型中的裸基础代码。新清单可能拆分或重组语言包，所以按基础语言解析而不是按文件；客户端应缓存整份清单，每次启动重新解析，约每天或应用更新后再拉取。
             <Link to="/docs/integration" className="text-link">
               查看接入指南
             </Link>

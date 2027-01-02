@@ -47,7 +47,8 @@ int64_t tinylid_speech(const TinylidModel *m, const float *audio, size_t n, floa
 - 每段语音前后保留约 200 ms；
 - 短于 250 ms 的语音片段被丢弃；
 - 返回写入的样本数，除以 16000 即为纯语音的秒数；
-- 处理开销约为手机上每秒音频 1.3 ms（大核、调用线程）。
+- 处理开销约为手机上每秒音频 1.3 ms（大核、调用线程）；
+- `out` 不能与 `audio` 内存重叠；`out` 为 NULL、未对齐或与输入重叠时返回 -1。
 
 把 `out` 的前 `samples` 个样本交给 `tinylid_detect`，它听到的就是语言本身，而不是环境声。
 
@@ -133,7 +134,7 @@ int32_t tinylid_restrict(const TinylidModel *m, const float *probs, const char *
 - `tinylid_set_threads(m, threads)`：为 `tinylid_predict_parallel` 启用库内置线程，默认 1；
 - `tinylid_set_parallel_for(m, parallel_for, user, threads)`：把并行步骤交给宿主线程池，与 `tinyasr_set_parallel_for` 使用同一组任务函数类型，一个线程池可以同时服务两者；
 - `tinylid_predict_parallel(...)`：返回与 `tinylid_predict` 相同的结果；
-- `tinylid_log_mel(m, audio, n, sample_rate, out)`：输出前 30 秒的 Whisper log-mel 特征，`out` 需要容纳 `80 * 3000` 个 float（mel 优先排列）；
+- `tinylid_log_mel(m, audio, n, sample_rate, out)`：输出前 30 秒的 Whisper log-mel 特征，`out` 需要容纳 `80 * 3000` 个 float（mel 优先排列）；如果模型的 mel 数量不是 80、指针为 NULL 或采样率无效，返回 -1；
 - WebAssembly 构建额外导出 `tinylid_alloc` 与 `tinylid_dealloc`，用于在 wasm 内存中分配 16 字节对齐的缓冲区，供 JS 宿主传入模型字节与音频。
 
 ## 浏览器里的自动语种识别

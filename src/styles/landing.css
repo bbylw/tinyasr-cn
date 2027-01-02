@@ -104,6 +104,55 @@
   color: var(--signal-ink);
 }
 
+.hero__update {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.hero__update-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--signal);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  color: var(--signal-ink);
+}
+
+.hero__update code {
+  padding: 0.08rem 0.32rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--ink);
+}
+
+.hero__update-link {
+  color: var(--signal-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: var(--line-strong);
+  transition:
+    color 0.25s var(--ease-soft),
+    text-decoration-color 0.25s var(--ease-soft);
+}
+
+.hero__update-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .hero__lead {
   margin-top: 1.55rem;
   max-width: 35rem;
