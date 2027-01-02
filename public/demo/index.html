@@ -544,13 +544,29 @@ const MODELS = [
   // Bengali (TZF7, tinyasr 9: Zapformer c6 NO LSTM, dedicated 3.3k h SraVaani+OmiKhan+Gemma4 + native English CS)
   { file: "bn.tzf", name: "孟加拉语", langs: ["bn"], mb: 34.2 },
 ];
-// fetches name.gz, or name itself when there's no .gz
+// fetches name.gz, or name itself when there's no .gz; retries transient CDN errors
 async function fetchModelFile(name) {
-  const r = await fetch(name + ".gz");
-  if (r.ok) return r;
-  const plain = await fetch(name);
-  if (!plain.ok) throw new Error(`${name}: ${plain.status} ${plain.statusText}`);
-  return plain;
+  const load = async url => {
+    let lastErr;
+    for (let i = 0; i < 4; i++) {
+      try {
+        const r = await fetch(url);
+        if (r.ok) return r;
+        lastErr = new Error(`${name}: ${r.status} ${r.statusText}`);
+        if (r.status !== 429 && r.status < 500) throw lastErr;
+      } catch (err) {
+        if (err === lastErr) throw err;
+        lastErr = err;
+      }
+      await new Promise(res => setTimeout(res, 600 * (i + 1)));
+    }
+    throw lastErr;
+  };
+  try {
+    return await load(name + ".gz");
+  } catch {
+    return await load(name);
+  }
 }
 // gzip data unpacked; anything else as it is (a plain file, or one the server already unpacked: Content-Encoding)
 async function gunzip(buf) {
